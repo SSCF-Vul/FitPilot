@@ -1,0 +1,128 @@
+[
+  {
+    "id": "E01",
+    "name": "正常记录→HITL确认→入库",
+    "passed": true,
+    "latency_ms": 8905.4,
+    "detail": "interrupted=True, db_rows=1"
+  },
+  {
+    "id": "E02",
+    "name": "重复确认→UNIQUE幂等防重",
+    "passed": true,
+    "latency_ms": 11.4,
+    "detail": "db_rows=1, reply=幂等防重已生效：草稿 `fp-a4868704` 对应的「卧推」记录（编号 #7）之前已经"
+  },
+  {
+    "id": "E03",
+    "name": "跨会话查询上次训练（别名归一）",
+    "passed": true,
+    "latency_ms": 14425.2,
+    "detail": "reply=你上次「卧推」记录在 2026-12-26（编号 #7）：重量 60 kg，共 3 组，每组次数分别为 10、"
+  },
+  {
+    "id": "E04",
+    "name": "无历史记录诚实告知（不编造）",
+    "passed": true,
+    "latency_ms": 17410.3,
+    "detail": "reply=暂未查到你关于「硬拉」的历史训练记录。你可以直接告诉我本次重量、单位、组数和每组次数来记录。"
+  },
+  {
+    "id": "E05",
+    "name": "HITL修改草稿→保持同draft_id→确认保存",
+    "passed": true,
+    "latency_ms": 32049.4,
+    "detail": "draft_same=True, saved_kg=85.0"
+  },
+  {
+    "id": "E06",
+    "name": "HITL取消草稿→不写入数据库",
+    "passed": true,
+    "latency_ms": 19298.5,
+    "detail": "db_rows=0"
+  },
+  {
+    "id": "E07",
+    "name": "缺重量/单位补问→多轮续填→确认入库",
+    "passed": true,
+    "latency_ms": 47689.9,
+    "detail": "clarified=True, db_rows=1"
+  },
+  {
+    "id": "E08",
+    "name": "只给数字缺单位→拒绝猜测并补问",
+    "passed": true,
+    "latency_ms": 36618.8,
+    "detail": "reply=为了避免误记，我不会替你猜测缺失数据。请补充本次「推举」的：重量 40 的单位（公斤 kg 还是磅 lb）。"
+  },
+  {
+    "id": "E09",
+    "name": "复合Agentic RAG（历史+PR+混合检索+溯源）",
+    "passed": true,
+    "latency_ms": 19922.0,
+    "detail": "tools=['get_last_workout', 'get_workout_progress', 'search_fitness_kb'], sources=['fitness_kb#卧推技术要领与肩前侧疼纠错', 'fitness_kb#背部训练与引体向上/划船进阶']"
+  },
+  {
+    "id": "E10",
+    "name": "FastAPI真Token流式SSE（TTFT实测+防JSON泄漏）",
+    "passed": true,
+    "latency_ms": 23646.2,
+    "detail": "true_stream=True, ttft=22949ms, chunks=97, text_len=135"
+  },
+  {
+    "id": "E11",
+    "name": "PR与进步趋势分析+加重建议（Agentic RAG）",
+    "passed": true,
+    "latency_ms": 13735.2,
+    "detail": "tools=['get_last_workout', 'get_workout_progress', 'search_fitness_kb'], has_65=True, has_cite=True"
+  },
+  {
+    "id": "E12",
+    "name": "1536维向量缓存+档案+会话回放+记录删除联调",
+    "passed": true,
+    "latency_ms": 120.6,
+    "detail": "emb1536=True, profile=True, history=True, delete=True"
+  },
+  {
+    "id": "R01",
+    "name": "Hybrid RAG 召回：卧推技术要领与肩前侧疼纠",
+    "passed": true,
+    "latency_ms": 1070.7,
+    "detail": "top1=True, hits=['卧推技术要领与肩前侧疼纠错', '深蹲技术要领与下背/膝盖痛纠错']"
+  },
+  {
+    "id": "R02",
+    "name": "Hybrid RAG 召回：深蹲技术要领与下背/膝盖",
+    "passed": true,
+    "latency_ms": 562.6,
+    "detail": "top1=True, hits=['深蹲技术要领与下背/膝盖痛纠错', '胸背肩腿四分化训练规划原则']"
+  },
+  {
+    "id": "R03",
+    "name": "Hybrid RAG 召回：硬拉技术要领与腰部保护",
+    "passed": true,
+    "latency_ms": 575.6,
+    "detail": "top1=True, hits=['硬拉技术要领与腰部保护', '深蹲技术要领与下背/膝盖痛纠错']"
+  },
+  {
+    "id": "R04",
+    "name": "Hybrid RAG 召回：背部训练与引体向上/划船",
+    "passed": true,
+    "latency_ms": 679.5,
+    "detail": "top1=True, hits=['背部训练与引体向上/划船进阶', '硬拉技术要领与腰部保护']"
+  },
+  {
+    "id": "R05",
+    "name": "Hybrid RAG 召回：渐进超负荷与下次训练重量",
+    "passed": true,
+    "latency_ms": 783.2,
+    "detail": "top1=True, hits=['渐进超负荷与下次训练重量建议', '卧推技术要领与肩前侧疼纠错']"
+  },
+  {
+    "id": "R06",
+    "name": "Hybrid RAG 召回：热身与训后恢复规范",
+    "passed": true,
+    "latency_ms": 539.2,
+    "detail": "top1=True, hits=['热身与训后恢复规范', '胸背肩腿四分化训练规划原则']"
+  }
+]

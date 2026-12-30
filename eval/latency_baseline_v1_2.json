@@ -1,0 +1,426 @@
+{
+  "tag": "baseline_v1_2",
+  "timestamp": "2026-12-26 19:57:20",
+  "health": {
+    "model": "gpt-6-luna",
+    "embedding_backend": "text-embedding-3-small (1536d)"
+  },
+  "runs_per_query": 5,
+  "groups": {
+    "history_query": {
+      "query": "我上次卧推做了几组？",
+      "summary": {
+        "n_total": 5,
+        "n_ok": 5,
+        "n_fail": 0,
+        "cold_first_token_ms": 4698.7,
+        "cold_done_ms": 4864.9,
+        "median_first_token_ms": 8749.1,
+        "median_done_ms": 8910.4,
+        "warm_median_first_token_ms": 10001.6,
+        "warm_median_done_ms": 10164.4,
+        "raw_first_token_ms": [
+          4698.7,
+          8749.1,
+          5714.9,
+          16424.4,
+          11254.1
+        ],
+        "raw_done_ms": [
+          4864.9,
+          8910.4,
+          5873.2,
+          16591.1,
+          11418.4
+        ]
+      },
+      "runs": [
+        {
+          "ok": true,
+          "error": null,
+          "client_first_stage_ms": 4.3,
+          "client_first_token_ms": 4698.7,
+          "client_done_ms": 4864.9,
+          "server_ttft_ms": 4696.58,
+          "server_latency_ms": 4858.23,
+          "true_token_stream": false,
+          "decision_mode": null,
+          "intent": "query_last_workout",
+          "llm_calls": null,
+          "tool_names": [
+            "get_last_workout"
+          ],
+          "stage_timings_ms": null,
+          "token_usage": null,
+          "token_chunks": 10,
+          "reply_len": 75,
+          "reply_preview": "你上次「卧推」记录在 2026-12-25（编号 #13）：重量 65 kg，共 3 组，每组次数分别为 10、10、9 次，总容量 1885 kg。"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "client_first_stage_ms": 1.8,
+          "client_first_token_ms": 8749.1,
+          "client_done_ms": 8910.4,
+          "server_ttft_ms": 8747.78,
+          "server_latency_ms": 8903.97,
+          "true_token_stream": false,
+          "decision_mode": null,
+          "intent": "query_last_workout",
+          "llm_calls": null,
+          "tool_names": [
+            "get_last_workout"
+          ],
+          "stage_timings_ms": null,
+          "token_usage": null,
+          "token_chunks": 10,
+          "reply_len": 75,
+          "reply_preview": "你上次「卧推」记录在 2026-12-25（编号 #13）：重量 65 kg，共 3 组，每组次数分别为 10、10、9 次，总容量 1885 kg。"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "client_first_stage_ms": 1.7,
+          "client_first_token_ms": 5714.9,
+          "client_done_ms": 5873.2,
+          "server_ttft_ms": 5713.48,
+          "server_latency_ms": 5866.79,
+          "true_token_stream": false,
+          "decision_mode": null,
+          "intent": "query_last_workout",
+          "llm_calls": null,
+          "tool_names": [
+            "get_last_workout"
+          ],
+          "stage_timings_ms": null,
+          "token_usage": null,
+          "token_chunks": 10,
+          "reply_len": 75,
+          "reply_preview": "你上次「卧推」记录在 2026-12-25（编号 #13）：重量 65 kg，共 3 组，每组次数分别为 10、10、9 次，总容量 1885 kg。"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "client_first_stage_ms": 1.8,
+          "client_first_token_ms": 16424.4,
+          "client_done_ms": 16591.1,
+          "server_ttft_ms": 16423.1,
+          "server_latency_ms": 16584.77,
+          "true_token_stream": false,
+          "decision_mode": null,
+          "intent": "query_last_workout",
+          "llm_calls": null,
+          "tool_names": [
+            "get_last_workout"
+          ],
+          "stage_timings_ms": null,
+          "token_usage": null,
+          "token_chunks": 10,
+          "reply_len": 75,
+          "reply_preview": "你上次「卧推」记录在 2026-12-25（编号 #13）：重量 65 kg，共 3 组，每组次数分别为 10、10、9 次，总容量 1885 kg。"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "client_first_stage_ms": 1.8,
+          "client_first_token_ms": 11254.1,
+          "client_done_ms": 11418.4,
+          "server_ttft_ms": 11252.89,
+          "server_latency_ms": 11412.5,
+          "true_token_stream": false,
+          "decision_mode": null,
+          "intent": "query_last_workout",
+          "llm_calls": null,
+          "tool_names": [
+            "get_last_workout"
+          ],
+          "stage_timings_ms": null,
+          "token_usage": null,
+          "token_chunks": 10,
+          "reply_len": 75,
+          "reply_preview": "你上次「卧推」记录在 2026-12-25（编号 #13）：重量 65 kg，共 3 组，每组次数分别为 10、10、9 次，总容量 1885 kg。"
+        }
+      ]
+    },
+    "knowledge_qa": {
+      "query": "卧推前怎么热身？",
+      "summary": {
+        "n_total": 5,
+        "n_ok": 5,
+        "n_fail": 0,
+        "cold_first_token_ms": 9323.1,
+        "cold_done_ms": 12424.7,
+        "median_first_token_ms": 10131.2,
+        "median_done_ms": 13890.6,
+        "warm_median_first_token_ms": 11018.2,
+        "warm_median_done_ms": 14661.0,
+        "raw_first_token_ms": [
+          9323.1,
+          10131.2,
+          11958.7,
+          11905.1,
+          8645.1
+        ],
+        "raw_done_ms": [
+          12424.7,
+          13890.6,
+          15431.4,
+          15507.5,
+          12987.9
+        ]
+      },
+      "runs": [
+        {
+          "ok": true,
+          "error": null,
+          "client_first_stage_ms": 1.9,
+          "client_first_token_ms": 9323.1,
+          "client_done_ms": 12424.7,
+          "server_ttft_ms": 9321.84,
+          "server_latency_ms": 12418.21,
+          "true_token_stream": true,
+          "decision_mode": null,
+          "intent": "fitness_qa",
+          "llm_calls": null,
+          "tool_names": [
+            "search_fitness_kb"
+          ],
+          "stage_timings_ms": null,
+          "token_usage": null,
+          "token_chunks": 158,
+          "reply_len": 214,
+          "reply_preview": "- 先做 **5～10 分钟动态热身**：活动肩关节，可做肩绕环、弹力带面拉；避免长时间静态拉伸。   - 再做 **2～3 组递进热身卧推**，例如空杆 12 次、约 50% 训练重量 6 次、约 75% 训练重量 3"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "client_first_stage_ms": 2.0,
+          "client_first_token_ms": 10131.2,
+          "client_done_ms": 13890.6,
+          "server_ttft_ms": 10129.91,
+          "server_latency_ms": 13884.17,
+          "true_token_stream": true,
+          "decision_mode": null,
+          "intent": "fitness_qa",
+          "llm_calls": null,
+          "tool_names": [
+            "search_fitness_kb"
+          ],
+          "stage_timings_ms": null,
+          "token_usage": null,
+          "token_chunks": 168,
+          "reply_len": 238,
+          "reply_preview": "- 先做 **5～10 分钟动态热身**，活动肩关节，如肩绕环、弹力带面拉；避免正式组前长时间静态拉伸。[来源：fitness_kb#热身与训后恢复规范] - 再做 **2～3 组递进热身组**，例如空杆 12 次 → "
+        },
+        {
+          "ok": true,
+          "error": null,
+          "client_first_stage_ms": 1.8,
+          "client_first_token_ms": 11958.7,
+          "client_done_ms": 15431.4,
+          "server_ttft_ms": 11957.51,
+          "server_latency_ms": 15424.72,
+          "true_token_stream": true,
+          "decision_mode": null,
+          "intent": "fitness_qa",
+          "llm_calls": null,
+          "tool_names": [
+            "search_fitness_kb"
+          ],
+          "stage_timings_ms": null,
+          "token_usage": null,
+          "token_chunks": 115,
+          "reply_len": 157,
+          "reply_preview": "- 先做 **5～10分钟动态热身**，如肩绕环、弹力带面拉；正式卧推前做 **2～3组递进热身**：空杆12次、约工作重量50%做6次、75%做3次。[来源：fitness_kb#热身与训后恢复规范] - 热身组应轻松"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "client_first_stage_ms": 1.8,
+          "client_first_token_ms": 11905.1,
+          "client_done_ms": 15507.5,
+          "server_ttft_ms": 11903.8,
+          "server_latency_ms": 15500.26,
+          "true_token_stream": true,
+          "decision_mode": null,
+          "intent": "fitness_qa",
+          "llm_calls": null,
+          "tool_names": [
+            "search_fitness_kb"
+          ],
+          "stage_timings_ms": null,
+          "token_usage": null,
+          "token_chunks": 102,
+          "reply_len": 146,
+          "reply_preview": "- 先做 **5～10分钟动态热身**，如肩绕环、弹力带面拉；正式训练前避免长时间静态拉伸。[来源：fitness_kb#热身与训后恢复规范] - 再做 **2～3组递进热身组**：空杆12次 → 约工作重量50%做6次"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "client_first_stage_ms": 1.8,
+          "client_first_token_ms": 8645.1,
+          "client_done_ms": 12987.9,
+          "server_ttft_ms": 8643.95,
+          "server_latency_ms": 12981.47,
+          "true_token_stream": true,
+          "decision_mode": null,
+          "intent": "fitness_qa",
+          "llm_calls": null,
+          "tool_names": [
+            "search_fitness_kb"
+          ],
+          "stage_timings_ms": null,
+          "token_usage": null,
+          "token_chunks": 149,
+          "reply_len": 210,
+          "reply_preview": "- 先做 **5～10分钟动态热身**，如肩绕环、弹力带面拉；避免正式组前长时间静态拉伸。[来源：fitness_kb#热身与训后恢复规范] - 再做 **2～3组递进热身组**：空杆12次 → 约50%训练重量6次 →"
+        }
+      ]
+    },
+    "composite_advice": {
+      "query": "参考我最近几次卧推，下一次适合加重量吗？",
+      "summary": {
+        "n_total": 5,
+        "n_ok": 5,
+        "n_fail": 0,
+        "cold_first_token_ms": 13005.0,
+        "cold_done_ms": 16900.4,
+        "median_first_token_ms": 15169.9,
+        "median_done_ms": 19830.7,
+        "warm_median_first_token_ms": 15501.0,
+        "warm_median_done_ms": 19997.7,
+        "raw_first_token_ms": [
+          13005.0,
+          25824.7,
+          15169.9,
+          15832.2,
+          9427.2
+        ],
+        "raw_done_ms": [
+          16900.4,
+          30978.5,
+          19830.7,
+          20164.6,
+          12380.1
+        ]
+      },
+      "runs": [
+        {
+          "ok": true,
+          "error": null,
+          "client_first_stage_ms": 1.4,
+          "client_first_token_ms": 13005.0,
+          "client_done_ms": 16900.4,
+          "server_ttft_ms": 13003.9,
+          "server_latency_ms": 16895.22,
+          "true_token_stream": true,
+          "decision_mode": null,
+          "intent": "agentic_rag",
+          "llm_calls": null,
+          "tool_names": [
+            "get_last_workout",
+            "get_workout_progress",
+            "search_fitness_kb"
+          ],
+          "stage_timings_ms": null,
+          "token_usage": null,
+          "token_chunks": 134,
+          "reply_len": 212,
+          "reply_preview": "- 你的卧推从 **60 kg×3组（10/9/8，1620 kg）**进步到 **65 kg×3组（10/10/9，1885 kg）**，容量提升 **16.4%**；65 kg 已是当前重量 PR。 - **下次先维"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "client_first_stage_ms": 1.5,
+          "client_first_token_ms": 25824.7,
+          "client_done_ms": 30978.5,
+          "server_ttft_ms": 25823.46,
+          "server_latency_ms": 30973.22,
+          "true_token_stream": true,
+          "decision_mode": null,
+          "intent": "agentic_rag",
+          "llm_calls": null,
+          "tool_names": [
+            "get_last_workout",
+            "get_workout_progress",
+            "search_fitness_kb"
+          ],
+          "stage_timings_ms": null,
+          "token_usage": null,
+          "token_chunks": 147,
+          "reply_len": 222,
+          "reply_preview": "- 你最近卧推从 **60 kg×3组（10/9/8，1620 kg）**进步到 **65 kg×3组（10/10/9，1885 kg）**，总容量上升 **16.4%**；当前 PR 为 65 kg。 - **下次先维"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "client_first_stage_ms": 1.4,
+          "client_first_token_ms": 15169.9,
+          "client_done_ms": 19830.7,
+          "server_ttft_ms": 15168.84,
+          "server_latency_ms": 19825.7,
+          "true_token_stream": true,
+          "decision_mode": null,
+          "intent": "agentic_rag",
+          "llm_calls": null,
+          "tool_names": [
+            "get_last_workout",
+            "get_workout_progress",
+            "search_fitness_kb"
+          ],
+          "stage_timings_ms": null,
+          "token_usage": null,
+          "token_chunks": 140,
+          "reply_len": 208,
+          "reply_preview": "你最近卧推从 **60 kg × 3组（10/9/8，1620 kg）**进步到 **65 kg × 3组（10/10/9，1885 kg）**，容量提升 **16.4%**，65 kg也是当前重量PR。   **下次先"
+        },
+        {
+          "ok": true,
+          "error": null,
+          "client_first_stage_ms": 1.8,
+          "client_first_token_ms": 15832.2,
+          "client_done_ms": 20164.6,
+          "server_ttft_ms": 15830.8,
+          "server_latency_ms": 20159.41,
+          "true_token_stream": true,
+          "decision_mode": null,
+          "intent": "agentic_rag",
+          "llm_calls": null,
+          "tool_names": [
+            "get_last_workout",
+            "get_workout_progress",
+            "search_fitness_kb"
+          ],
+          "stage_timings_ms": null,
+          "token_usage": null,
+          "token_chunks": 127,
+          "reply_len": 197,
+          "reply_preview": "你最近从 **60 kg×3组（10/9/8，1620 kg）**进步到 **65 kg×3组（10/10/9，1885 kg）**，容量提升 **16.4%**，65 kg也是当前重量 PR。   **下次建议先维持 "
+        },
+        {
+          "ok": true,
+          "error": null,
+          "client_first_stage_ms": 1.8,
+          "client_first_token_ms": 9427.2,
+          "client_done_ms": 12380.1,
+          "server_ttft_ms": 9425.82,
+          "server_latency_ms": 12374.22,
+          "true_token_stream": true,
+          "decision_mode": null,
+          "intent": "agentic_rag",
+          "llm_calls": null,
+          "tool_names": [
+            "get_last_workout",
+            "get_workout_progress",
+            "search_fitness_kb"
+          ],
+          "stage_timings_ms": null,
+          "token_usage": null,
+          "token_chunks": 149,
+          "reply_len": 230,
+          "reply_preview": "- 你最近卧推从 **60 kg × 10/9/8（容量 1620 kg）**进步到 **65 kg × 10/10/9（1885 kg）**，容量提升 **16.4%**；65 kg 已是当前重量 PR。 - **下次"
+        }
+      ]
+    }
+  }
+}

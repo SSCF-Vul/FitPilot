@@ -1,0 +1,3018 @@
+{
+  "kb_file": "data/fitness_kb.md",
+  "kb_chunks": 36,
+  "total_cases": 40,
+  "modes": {
+    "bm25": {
+      "mode": "bm25",
+      "semantic_backend": "bm25_only",
+      "dense_fallback_count": 0,
+      "all_in_kb": {
+        "n": 30,
+        "top1_hits": 27,
+        "top1_rate": 90.0,
+        "hit3_hits": 30,
+        "hit3_rate": 100.0,
+        "mrr": 0.95,
+        "avg_latency_ms": 0.5,
+        "median_latency_ms": 0.53
+      },
+      "dev_in_kb": {
+        "n": 0,
+        "top1_hits": 0,
+        "top1_rate": 0.0,
+        "hit3_hits": 0,
+        "hit3_rate": 0.0,
+        "mrr": 0.0,
+        "avg_latency_ms": 0.0,
+        "median_latency_ms": 0.0
+      },
+      "holdout_in_kb": {
+        "n": 0,
+        "top1_hits": 0,
+        "top1_rate": 0.0,
+        "hit3_hits": 0,
+        "hit3_rate": 0.0,
+        "mrr": 0.0,
+        "avg_latency_ms": 0.0,
+        "median_latency_ms": 0.0
+      },
+      "out_of_kb": {
+        "n": 10,
+        "low_confidence_flagged": 2,
+        "flag_rate": 20.0
+      },
+      "in_kb_details": [
+        {
+          "id": "H01",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "推杆时脚底打滑使不上劲、屁股老想离凳，下半身到底该往哪个方向蹬",
+          "acceptable": [
+            "卧推起桥、腿部驱动（Leg Drive）与握距选择"
+          ],
+          "hits": [
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头",
+            "卧推起桥、腿部驱动（Leg Drive）与握距选择",
+            "深蹲技术要领与下背/膝盖痛纠错"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.61,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 9.9171,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": false,
+          "hit3": true,
+          "rr": 0.5
+        },
+        {
+          "id": "H02",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "第二天肌肉胀胀的左右对称发酸，和那种一动就针扎弹响的疼怎么区分",
+          "acceptable": [
+            "延迟性肌肉酸痛（DOMS）与关节急性损伤的鉴别标准"
+          ],
+          "hits": [
+            "延迟性肌肉酸痛（DOMS）与关节急性损伤的鉴别标准",
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度",
+            "组间歇时间科学安排：复合动作与孤立动作对比"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.37,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 21.8723,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H03",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "每次拉到一半手里先抓不住杆滑脱了，但背根本没累，需要买什么配件",
+          "acceptable": [
+            "护腰带、助力带、护腕与举重鞋的使用时机规范"
+          ],
+          "hits": [
+            "护腰带、助力带、护腕与举重鞋的使用时机规范",
+            "俯身杠铃划船下背酸痛与潘德勒划船（Pendlay Row）变式",
+            "组间歇时间科学安排：复合动作与孤立动作对比"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.61,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 8.0452,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H04",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "往头顶举杆时脑门老被杆挡着、腰还往后折，怎么让杆走直线",
+          "acceptable": [
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头"
+          ],
+          "hits": [
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头",
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重",
+            "绳索三头下压与过头臂屈伸的长头拉伸刺激"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.56,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 4.6806,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H05",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "憋一口气把肚子鼓成硬罐子撑住后腰，有高血压的人能这么干吗",
+          "acceptable": [
+            "瓦式呼吸（Valsalva Maneuver）与 360 度腹内压建立"
+          ],
+          "hits": [
+            "瓦式呼吸（Valsalva Maneuver）与 360 度腹内压建立",
+            "相扑硬拉髋部打开与内收肌发力要点",
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.53,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 14.1151,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H06",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "练完不想干等太久，把一对相反发力的动作穿插轮流做，怎么省一半时间不掉力",
+          "acceptable": [
+            "组间歇时间科学安排：复合动作与孤立动作对比"
+          ],
+          "hits": [
+            "哑铃卧推起杠收杠安全与底部拉伸幅度",
+            "组间歇时间科学安排：复合动作与孤立动作对比",
+            "杠铃臀推（Hip Thrust）骨盆后倾与防下背反弓"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.64,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 8.6659,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": false,
+          "hit3": true,
+          "rr": 0.5
+        },
+        {
+          "id": "H07",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "工作忙一周最多挤出四天去健身房，想每个部位一周练两遍选哪种排法性价比高",
+          "acceptable": [
+            "推拉腿（PPL）、上下肢分化与全身训练的频率对比"
+          ],
+          "hits": [
+            "推拉腿（PPL）、上下肢分化与全身训练的频率对比",
+            "双杠臂屈伸胸骨不适与胸/三头侧重调整",
+            "延迟性肌肉酸痛（DOMS）与关节急性损伤的鉴别标准"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.51,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 15.3039,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H08",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "为什么大重量没必要每组都做到彻底推不动，留一两次余力效果也差不多",
+          "acceptable": [
+            "RPE 与 RIR（保留次数）主观强度评估体系"
+          ],
+          "hits": [
+            "RPE 与 RIR（保留次数）主观强度评估体系",
+            "渐进超负荷与下次训练重量建议",
+            "俯身杠铃划船下背酸痛与潘德勒划船（Pendlay Row）变式"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.55,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 54.1577,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H09",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "练前吃太油胃难受、不吃又容易晕，而且练完半小时不喝粉真会白练吗",
+          "acceptable": [
+            "力量训练前后碳水与蛋白质营养窗口及基础补给"
+          ],
+          "hits": [
+            "力量训练前后碳水与蛋白质营养窗口及基础补给",
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度",
+            "热身与训后恢复规范"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.81,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 8.9596,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H10",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "一直练5x5卡死一个月动不了，想加5公斤又推不动，除了硬冲有什么变招",
+          "acceptable": [
+            "力量训练平台期突破策略与微递增技术"
+          ],
+          "hits": [
+            "力量训练平台期突破策略与微递增技术",
+            "RPE 与 RIR（保留次数）主观强度评估体系",
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.61,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 18.2993,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H11",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "不用卧推凳，站着双手往中间合拢夹紧胸肌时，手肘要不要像卧推那样反复弯伸",
+          "acceptable": [
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩"
+          ],
+          "hits": [
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩",
+            "卧推技术要领与肩前侧疼纠错",
+            "上斜卧推角度选择与上胸针对刺激"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.34,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 40.8895,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H12",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "不想像普通划船那样一直撅着腰悬空受罪，有没有每一下把杆放回地上歇口气再爆发拉的练法",
+          "acceptable": [
+            "俯身杠铃划船下背酸痛与潘德勒划船（Pendlay Row）变式"
+          ],
+          "hits": [
+            "俯身杠铃划船下背酸痛与潘德勒划船（Pendlay Row）变式",
+            "罗马尼亚硬拉（RDL）与直腿硬拉及传统硬拉区别",
+            "力量训练平台期突破策略与微递增技术"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.35,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 33.0895,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H13",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "同样是蹲，把杆架在锁骨前面而不是背在肩后，手腕掰得痛是不是必须五指死攥住",
+          "acceptable": [
+            "颈前深蹲手腕疼痛与上背核心抗塌陷"
+          ],
+          "hits": [
+            "颈前深蹲手腕疼痛与上背核心抗塌陷",
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重",
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.72,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 34.0792,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H14",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "不想像传统硬拉那样每一下从地上死拉，从站着往下放且膝盖微弯锁死拉大腿后侧，要碰地吗",
+          "acceptable": [
+            "罗马尼亚硬拉（RDL）与直腿硬拉及传统硬拉区别"
+          ],
+          "hits": [
+            "罗马尼亚硬拉（RDL）与直腿硬拉及传统硬拉区别",
+            "硬拉技术要领与腰部保护",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 1.05,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 44.2275,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H15",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "想把大臂后侧跨过肩关节那块肌肉彻底拉长，光站在龙门架前往下压够不够",
+          "acceptable": [
+            "绳索三头下压与过头臂屈伸的长头拉伸刺激"
+          ],
+          "hits": [
+            "绳索三头下压与过头臂屈伸的长头拉伸刺激",
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩",
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.61,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 24.4801,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H16",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "靠背调到45度斜着推，总觉得肩前束先累、上胸没感觉，是不是起桥太高抵消了倾角",
+          "acceptable": [
+            "上斜卧推角度选择与上胸针对刺激"
+          ],
+          "hits": [
+            "上斜卧推角度选择与上胸针对刺激",
+            "卧推技术要领与肩前侧疼纠错",
+            "卧推起桥、腿部驱动（Leg Drive）与握距选择"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.66,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 26.6999,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H17",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "平板推大重量哑铃到最后没力气了，千万别往两侧扔，应该怎么顺势坐起来收住",
+          "acceptable": [
+            "哑铃卧推起杠收杠安全与底部拉伸幅度"
+          ],
+          "hits": [
+            "哑铃卧推起杠收杠安全与底部拉伸幅度",
+            "瓦式呼吸（Valsalva Maneuver）与 360 度腹内压建立",
+            "RPE 与 RIR（保留次数）主观强度评估体系"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.51,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 44.1328,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H18",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "不像双腿深蹲，后脚搭凳子上单腿蹲时，前脚踩近还是踩远更侧重屁股",
+          "acceptable": [
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换"
+          ],
+          "hits": [
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "相扑硬拉髋部打开与内收肌发力要点"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.67,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 30.5346,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H19",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "坐着斜向上蹬大重量踏板，底部卷屁股离垫子会不会伤腰，脚放高和放低有什么区别",
+          "acceptable": [
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿"
+          ],
+          "hits": [
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制",
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.54,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 26.7431,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H20",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "两手在双腿内侧抓杆宽站距起拉，怎么避免启动时屁股先翘起来退化成直腿拉",
+          "acceptable": [
+            "相扑硬拉髋部打开与内收肌发力要点"
+          ],
+          "hits": [
+            "相扑硬拉髋部打开与内收肌发力要点",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "罗马尼亚硬拉（RDL）与直腿硬拉及传统硬拉区别"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.52,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 64.1713,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H21",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "Kick-up 安全起杠和收杠怎么操作",
+          "acceptable": [
+            "哑铃卧推起杠收杠安全与底部拉伸幅度"
+          ],
+          "hits": [
+            "哑铃卧推起杠收杠安全与底部拉伸幅度",
+            "瓦式呼吸（Valsalva Maneuver）与 360 度腹内压建立",
+            "卧推技术要领与肩前侧疼纠错"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.29,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 25.3077,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H22",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "Spread the Floor 脚尖外展 30到45度离地",
+          "acceptable": [
+            "相扑硬拉髋部打开与内收肌发力要点"
+          ],
+          "hits": [
+            "相扑硬拉髋部打开与内收肌发力要点",
+            "深蹲技术要领与下背/膝盖痛纠错",
+            "上斜卧推角度选择与上胸针对刺激"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.27,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 33.5717,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H23",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "Scoop 骨盆后倾 收下巴 小腿90度垂直",
+          "acceptable": [
+            "杠铃臀推（Hip Thrust）骨盆后倾与防下背反弓"
+          ],
+          "hits": [
+            "杠铃臀推（Hip Thrust）骨盆后倾与防下背反弓",
+            "深蹲技术要领与下背/膝盖痛纠错",
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.2,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 47.8479,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H24",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "肩胛平面前移30度 别做倒水姿势",
+          "acceptable": [
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度"
+          ],
+          "hits": [
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度",
+            "双杠臂屈伸胸骨不适与胸/三头侧重调整",
+            "卧推技术要领与肩前侧疼纠错"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.23,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 43.646,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H25",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "二头下方那块把臂围顶高的肌肉 掌心相对怎么握",
+          "acceptable": [
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重"
+          ],
+          "hits": [
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重",
+            "卧推技术要领与肩前侧疼纠错",
+            "绳索三头下压与过头臂屈伸的长头拉伸刺激"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.23,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 27.1705,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H26",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "展示双二头肌姿态 外旋 冈下肌 小圆肌",
+          "acceptable": [
+            "弹力带与绳索面拉（Face Pull）肩袖外旋康复"
+          ],
+          "hits": [
+            "弹力带与绳索面拉（Face Pull）肩袖外旋康复",
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重",
+            "单臂哑铃划船抗旋转与肩胛骨全程伸缩"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.18,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 53.0029,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H27",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "连续两次力量下降 静息心率升高 组数砍半保留重量",
+          "acceptable": [
+            "减载周（Deload）触发信号与三种降负荷执行方案"
+          ],
+          "hits": [
+            "渐进超负荷与下次训练重量建议",
+            "减载周（Deload）触发信号与三种降负荷执行方案",
+            "胸背肩腿四分化训练规划原则"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.54,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 43.0975,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": false,
+          "hit3": true,
+          "rr": 0.5
+        },
+        {
+          "id": "H28",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "机器红点对齐哪儿 屈髋位坐姿为什么比趴着好",
+          "acceptable": [
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制"
+          ],
+          "hits": [
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制",
+            "RPE 与 RIR（保留次数）主观强度评估体系",
+            "俯身杠铃划船下背酸痛与潘德勒划船（Pendlay Row）变式"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.5,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 22.7102,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H29",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "胸肋关节发炎 躯干前倾25度还是竖直",
+          "acceptable": [
+            "双杠臂屈伸胸骨不适与胸/三头侧重调整"
+          ],
+          "hits": [
+            "双杠臂屈伸胸骨不适与胸/三头侧重调整",
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重",
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.43,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 45.0758,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H30",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "V把平行握沿矢状面向髋部拉 膝盖压垫卡死",
+          "acceptable": [
+            "高位下拉宽握与窄距对握的背阔肌募集差异"
+          ],
+          "hits": [
+            "高位下拉宽握与窄距对握的背阔肌募集差异",
+            "背部训练与引体向上/划船进阶",
+            "深蹲技术要领与下背/膝盖痛纠错"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.35,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 60.9223,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        }
+      ],
+      "out_of_kb_details": [
+        {
+          "id": "HO01",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "一水肌酸每天吃5克需要停用周期吗，会不会掉头发？",
+          "acceptable": [],
+          "hits": [
+            "力量训练平台期突破策略与微递增技术",
+            "组间歇时间科学安排：复合动作与孤立动作对比",
+            "延迟性肌肉酸痛（DOMS）与关节急性损伤的鉴别标准"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.35,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 4.6167,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO02",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "膝关节半月板二级损伤术后三个月怎么安排康复步态？",
+          "acceptable": [],
+          "hits": [
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制",
+            "延迟性肌肉酸痛（DOMS）与关节急性损伤的鉴别标准",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.4,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 9.7829,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO03",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "奥林匹克举重抓举和挺举的二次发力点有什么区别？",
+          "acceptable": [],
+          "hits": [
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制",
+            "护腰带、助力带、护腕与举重鞋的使用时机规范",
+            "RPE 与 RIR（保留次数）主观强度评估体系"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.38,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 5.066,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO04",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "健美备赛最后一周怎么控水控钠充碳脱脂？",
+          "acceptable": [],
+          "hits": [
+            "RPE 与 RIR（保留次数）主观强度评估体系",
+            "哑铃卧推起杠收杠安全与底部拉伸幅度",
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.32,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 8.0878,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO05",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "筋膜枪打在腰椎骨头和颈动脉上有什么风险？",
+          "acceptable": [],
+          "hits": [
+            "RPE 与 RIR（保留次数）主观强度评估体系",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "俯身杠铃划船下背酸痛与潘德勒划船（Pendlay Row）变式"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.33,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 5.2748,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO06",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "青少年14岁开始练力量会不会影响骨骺线闭合长不高？",
+          "acceptable": [],
+          "hits": [
+            "胸背肩腿四分化训练规划原则",
+            "卧推起桥、腿部驱动（Leg Drive）与握距选择",
+            "力量训练前后碳水与蛋白质营养窗口及基础补给"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.36,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 5.2182,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO07",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "生酮饮食期间力量训练掉力气怎么补MCT油？",
+          "acceptable": [],
+          "hits": [
+            "力量训练前后碳水与蛋白质营养窗口及基础补给",
+            "胸背肩腿四分化训练规划原则",
+            "力量训练平台期突破策略与微递增技术"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.51,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 20.8767,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO08",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "跑步机坡度走和椭圆机哪个对大体重膝盖更友好？",
+          "acceptable": [],
+          "hits": [
+            "胸背肩腿四分化训练规划原则",
+            "罗马尼亚硬拉（RDL）与直腿硬拉及传统硬拉区别",
+            "力量训练前后碳水与蛋白质营养窗口及基础补给"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.36,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 10.6803,
+          "top_semantic_score": 0.0,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO09",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "咖啡因氮泵每天最高安全剂量是多少毫克，晚上喝失眠怎么办？",
+          "acceptable": [],
+          "hits": [
+            "RPE 与 RIR（保留次数）主观强度评估体系",
+            "杠铃臀推（Hip Thrust）骨盆后倾与防下背反弓",
+            "推拉腿（PPL）、上下肢分化与全身训练的频率对比"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.4,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 3.3463,
+          "top_semantic_score": 0.0,
+          "low_confidence": true,
+          "refusal_flagged": true
+        },
+        {
+          "id": "HO10",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "腹肌马甲线每天做500个卷腹能局部减掉小肚子吗？",
+          "acceptable": [],
+          "hits": [
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头",
+            "力量训练前后碳水与蛋白质营养窗口及基础补给"
+          ],
+          "backend": "bm25_only",
+          "used_dense": false,
+          "fallback_used": false,
+          "latency_ms": 0.54,
+          "embedding_ms": 0.0,
+          "top_bm25_score": 3.3057,
+          "top_semantic_score": 0.0,
+          "low_confidence": true,
+          "refusal_flagged": true
+        }
+      ]
+    },
+    "dense": {
+      "mode": "dense",
+      "semantic_backend": "text-embedding-3-large (3072d)",
+      "dense_fallback_count": 0,
+      "all_in_kb": {
+        "n": 30,
+        "top1_hits": 21,
+        "top1_rate": 70.0,
+        "hit3_hits": 27,
+        "hit3_rate": 90.0,
+        "mrr": 0.7944,
+        "avg_latency_ms": 1028.0,
+        "median_latency_ms": 909.65
+      },
+      "dev_in_kb": {
+        "n": 0,
+        "top1_hits": 0,
+        "top1_rate": 0.0,
+        "hit3_hits": 0,
+        "hit3_rate": 0.0,
+        "mrr": 0.0,
+        "avg_latency_ms": 0.0,
+        "median_latency_ms": 0.0
+      },
+      "holdout_in_kb": {
+        "n": 0,
+        "top1_hits": 0,
+        "top1_rate": 0.0,
+        "hit3_hits": 0,
+        "hit3_rate": 0.0,
+        "mrr": 0.0,
+        "avg_latency_ms": 0.0,
+        "median_latency_ms": 0.0
+      },
+      "out_of_kb": {
+        "n": 10,
+        "low_confidence_flagged": 6,
+        "flag_rate": 60.0
+      },
+      "in_kb_details": [
+        {
+          "id": "H01",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "推杆时脚底打滑使不上劲、屁股老想离凳，下半身到底该往哪个方向蹬",
+          "acceptable": [
+            "卧推起桥、腿部驱动（Leg Drive）与握距选择"
+          ],
+          "hits": [
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换",
+            "杠铃臀推（Hip Thrust）骨盆后倾与防下背反弓"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1879.41,
+          "embedding_ms": 1858.89,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5112,
+          "low_confidence": false,
+          "top1": false,
+          "hit3": false,
+          "rr": 0.0
+        },
+        {
+          "id": "H02",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "第二天肌肉胀胀的左右对称发酸，和那种一动就针扎弹响的疼怎么区分",
+          "acceptable": [
+            "延迟性肌肉酸痛（DOMS）与关节急性损伤的鉴别标准"
+          ],
+          "hits": [
+            "延迟性肌肉酸痛（DOMS）与关节急性损伤的鉴别标准",
+            "热身与训后恢复规范",
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 2034.57,
+          "embedding_ms": 2013.44,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5589,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H03",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "每次拉到一半手里先抓不住杆滑脱了，但背根本没累，需要买什么配件",
+          "acceptable": [
+            "护腰带、助力带、护腕与举重鞋的使用时机规范"
+          ],
+          "hits": [
+            "高位下拉宽握与窄距对握的背阔肌募集差异",
+            "背部训练与引体向上/划船进阶",
+            "俯身杠铃划船下背酸痛与潘德勒划船（Pendlay Row）变式"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1695.65,
+          "embedding_ms": 1677.64,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.4147,
+          "low_confidence": true,
+          "top1": false,
+          "hit3": false,
+          "rr": 0.0
+        },
+        {
+          "id": "H04",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "往头顶举杆时脑门老被杆挡着、腰还往后折，怎么让杆走直线",
+          "acceptable": [
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头"
+          ],
+          "hits": [
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头",
+            "俯身杠铃划船下背酸痛与潘德勒划船（Pendlay Row）变式",
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 918.74,
+          "embedding_ms": 897.99,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5259,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H05",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "憋一口气把肚子鼓成硬罐子撑住后腰，有高血压的人能这么干吗",
+          "acceptable": [
+            "瓦式呼吸（Valsalva Maneuver）与 360 度腹内压建立"
+          ],
+          "hits": [
+            "瓦式呼吸（Valsalva Maneuver）与 360 度腹内压建立",
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头",
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 728.5,
+          "embedding_ms": 708.49,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5225,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H06",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "练完不想干等太久，把一对相反发力的动作穿插轮流做，怎么省一半时间不掉力",
+          "acceptable": [
+            "组间歇时间科学安排：复合动作与孤立动作对比"
+          ],
+          "hits": [
+            "组间歇时间科学安排：复合动作与孤立动作对比",
+            "背部训练与引体向上/划船进阶",
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 994.0,
+          "embedding_ms": 976.26,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5172,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H07",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "工作忙一周最多挤出四天去健身房，想每个部位一周练两遍选哪种排法性价比高",
+          "acceptable": [
+            "推拉腿（PPL）、上下肢分化与全身训练的频率对比"
+          ],
+          "hits": [
+            "胸背肩腿四分化训练规划原则",
+            "推拉腿（PPL）、上下肢分化与全身训练的频率对比",
+            "组间歇时间科学安排：复合动作与孤立动作对比"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 620.78,
+          "embedding_ms": 593.03,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.6111,
+          "low_confidence": false,
+          "top1": false,
+          "hit3": true,
+          "rr": 0.5
+        },
+        {
+          "id": "H08",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "为什么大重量没必要每组都做到彻底推不动，留一两次余力效果也差不多",
+          "acceptable": [
+            "RPE 与 RIR（保留次数）主观强度评估体系"
+          ],
+          "hits": [
+            "RPE 与 RIR（保留次数）主观强度评估体系",
+            "渐进超负荷与下次训练重量建议",
+            "力量训练平台期突破策略与微递增技术"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 752.7,
+          "embedding_ms": 733.86,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5283,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H09",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "练前吃太油胃难受、不吃又容易晕，而且练完半小时不喝粉真会白练吗",
+          "acceptable": [
+            "力量训练前后碳水与蛋白质营养窗口及基础补给"
+          ],
+          "hits": [
+            "力量训练前后碳水与蛋白质营养窗口及基础补给",
+            "热身与训后恢复规范",
+            "俯身杠铃划船下背酸痛与潘德勒划船（Pendlay Row）变式"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1495.39,
+          "embedding_ms": 1472.7,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.4635,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H10",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "一直练5x5卡死一个月动不了，想加5公斤又推不动，除了硬冲有什么变招",
+          "acceptable": [
+            "力量训练平台期突破策略与微递增技术"
+          ],
+          "hits": [
+            "力量训练平台期突破策略与微递增技术",
+            "渐进超负荷与下次训练重量建议",
+            "卧推起桥、腿部驱动（Leg Drive）与握距选择"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 900.57,
+          "embedding_ms": 881.27,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.631,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H11",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "不用卧推凳，站着双手往中间合拢夹紧胸肌时，手肘要不要像卧推那样反复弯伸",
+          "acceptable": [
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩"
+          ],
+          "hits": [
+            "双杠臂屈伸胸骨不适与胸/三头侧重调整",
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩",
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 654.9,
+          "embedding_ms": 637.36,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.6026,
+          "low_confidence": false,
+          "top1": false,
+          "hit3": true,
+          "rr": 0.5
+        },
+        {
+          "id": "H12",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "不想像普通划船那样一直撅着腰悬空受罪，有没有每一下把杆放回地上歇口气再爆发拉的练法",
+          "acceptable": [
+            "俯身杠铃划船下背酸痛与潘德勒划船（Pendlay Row）变式"
+          ],
+          "hits": [
+            "俯身杠铃划船下背酸痛与潘德勒划船（Pendlay Row）变式",
+            "背部训练与引体向上/划船进阶",
+            "单臂哑铃划船抗旋转与肩胛骨全程伸缩"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1865.9,
+          "embedding_ms": 1845.03,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5768,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H13",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "同样是蹲，把杆架在锁骨前面而不是背在肩后，手腕掰得痛是不是必须五指死攥住",
+          "acceptable": [
+            "颈前深蹲手腕疼痛与上背核心抗塌陷"
+          ],
+          "hits": [
+            "颈前深蹲手腕疼痛与上背核心抗塌陷",
+            "双杠臂屈伸胸骨不适与胸/三头侧重调整",
+            "哑铃卧推起杠收杠安全与底部拉伸幅度"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 2177.4,
+          "embedding_ms": 2160.32,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5824,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H14",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "不想像传统硬拉那样每一下从地上死拉，从站着往下放且膝盖微弯锁死拉大腿后侧，要碰地吗",
+          "acceptable": [
+            "罗马尼亚硬拉（RDL）与直腿硬拉及传统硬拉区别"
+          ],
+          "hits": [
+            "罗马尼亚硬拉（RDL）与直腿硬拉及传统硬拉区别",
+            "硬拉技术要领与腰部保护",
+            "相扑硬拉髋部打开与内收肌发力要点"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 950.67,
+          "embedding_ms": 933.43,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.6028,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H15",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "想把大臂后侧跨过肩关节那块肌肉彻底拉长，光站在龙门架前往下压够不够",
+          "acceptable": [
+            "绳索三头下压与过头臂屈伸的长头拉伸刺激"
+          ],
+          "hits": [
+            "绳索三头下压与过头臂屈伸的长头拉伸刺激",
+            "单臂哑铃划船抗旋转与肩胛骨全程伸缩",
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 569.76,
+          "embedding_ms": 545.5,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5888,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H16",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "靠背调到45度斜着推，总觉得肩前束先累、上胸没感觉，是不是起桥太高抵消了倾角",
+          "acceptable": [
+            "上斜卧推角度选择与上胸针对刺激"
+          ],
+          "hits": [
+            "上斜卧推角度选择与上胸针对刺激",
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度",
+            "卧推技术要领与肩前侧疼纠错"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 946.97,
+          "embedding_ms": 926.38,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.6306,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H17",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "平板推大重量哑铃到最后没力气了，千万别往两侧扔，应该怎么顺势坐起来收住",
+          "acceptable": [
+            "哑铃卧推起杠收杠安全与底部拉伸幅度"
+          ],
+          "hits": [
+            "哑铃卧推起杠收杠安全与底部拉伸幅度",
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度",
+            "卧推技术要领与肩前侧疼纠错"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1087.0,
+          "embedding_ms": 1067.15,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5658,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H18",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "不像双腿深蹲，后脚搭凳子上单腿蹲时，前脚踩近还是踩远更侧重屁股",
+          "acceptable": [
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换"
+          ],
+          "hits": [
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 688.54,
+          "embedding_ms": 666.78,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.6181,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H19",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "坐着斜向上蹬大重量踏板，底部卷屁股离垫子会不会伤腰，脚放高和放低有什么区别",
+          "acceptable": [
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿"
+          ],
+          "hits": [
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制",
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 533.78,
+          "embedding_ms": 509.64,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.6982,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H20",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "两手在双腿内侧抓杆宽站距起拉，怎么避免启动时屁股先翘起来退化成直腿拉",
+          "acceptable": [
+            "相扑硬拉髋部打开与内收肌发力要点"
+          ],
+          "hits": [
+            "相扑硬拉髋部打开与内收肌发力要点",
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换",
+            "高位下拉宽握与窄距对握的背阔肌募集差异"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 853.64,
+          "embedding_ms": 835.19,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.61,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H21",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "Kick-up 安全起杠和收杠怎么操作",
+          "acceptable": [
+            "哑铃卧推起杠收杠安全与底部拉伸幅度"
+          ],
+          "hits": [
+            "哑铃卧推起杠收杠安全与底部拉伸幅度",
+            "相扑硬拉髋部打开与内收肌发力要点",
+            "深蹲技术要领与下背/膝盖痛纠错"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 589.67,
+          "embedding_ms": 571.24,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.4597,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H22",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "Spread the Floor 脚尖外展 30到45度离地",
+          "acceptable": [
+            "相扑硬拉髋部打开与内收肌发力要点"
+          ],
+          "hits": [
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换",
+            "相扑硬拉髋部打开与内收肌发力要点",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 603.91,
+          "embedding_ms": 585.31,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5192,
+          "low_confidence": false,
+          "top1": false,
+          "hit3": true,
+          "rr": 0.5
+        },
+        {
+          "id": "H23",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "Scoop 骨盆后倾 收下巴 小腿90度垂直",
+          "acceptable": [
+            "杠铃臀推（Hip Thrust）骨盆后倾与防下背反弓"
+          ],
+          "hits": [
+            "杠铃臀推（Hip Thrust）骨盆后倾与防下背反弓",
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 815.74,
+          "embedding_ms": 797.37,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5278,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H24",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "肩胛平面前移30度 别做倒水姿势",
+          "acceptable": [
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度"
+          ],
+          "hits": [
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度",
+            "卧推技术要领与肩前侧疼纠错",
+            "单臂哑铃划船抗旋转与肩胛骨全程伸缩"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1008.54,
+          "embedding_ms": 987.99,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5655,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H25",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "二头下方那块把臂围顶高的肌肉 掌心相对怎么握",
+          "acceptable": [
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重"
+          ],
+          "hits": [
+            "绳索三头下压与过头臂屈伸的长头拉伸刺激",
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重",
+            "高位下拉宽握与窄距对握的背阔肌募集差异"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 539.17,
+          "embedding_ms": 517.01,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5223,
+          "low_confidence": false,
+          "top1": false,
+          "hit3": true,
+          "rr": 0.5
+        },
+        {
+          "id": "H26",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "展示双二头肌姿态 外旋 冈下肌 小圆肌",
+          "acceptable": [
+            "弹力带与绳索面拉（Face Pull）肩袖外旋康复"
+          ],
+          "hits": [
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度",
+            "单臂哑铃划船抗旋转与肩胛骨全程伸缩",
+            "弹力带与绳索面拉（Face Pull）肩袖外旋康复"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1278.33,
+          "embedding_ms": 1259.74,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.4812,
+          "low_confidence": false,
+          "top1": false,
+          "hit3": true,
+          "rr": 0.3333
+        },
+        {
+          "id": "H27",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "连续两次力量下降 静息心率升高 组数砍半保留重量",
+          "acceptable": [
+            "减载周（Deload）触发信号与三种降负荷执行方案"
+          ],
+          "hits": [
+            "渐进超负荷与下次训练重量建议",
+            "减载周（Deload）触发信号与三种降负荷执行方案",
+            "力量训练平台期突破策略与微递增技术"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 572.28,
+          "embedding_ms": 553.94,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5475,
+          "low_confidence": false,
+          "top1": false,
+          "hit3": true,
+          "rr": 0.5
+        },
+        {
+          "id": "H28",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "机器红点对齐哪儿 屈髋位坐姿为什么比趴着好",
+          "acceptable": [
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制"
+          ],
+          "hits": [
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "杠铃臀推（Hip Thrust）骨盆后倾与防下背反弓"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 632.49,
+          "embedding_ms": 608.18,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5194,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H29",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "胸肋关节发炎 躯干前倾25度还是竖直",
+          "acceptable": [
+            "双杠臂屈伸胸骨不适与胸/三头侧重调整"
+          ],
+          "hits": [
+            "双杠臂屈伸胸骨不适与胸/三头侧重调整",
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度",
+            "卧推技术要领与肩前侧疼纠错"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1238.56,
+          "embedding_ms": 1217.95,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5249,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H30",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "V把平行握沿矢状面向髋部拉 膝盖压垫卡死",
+          "acceptable": [
+            "高位下拉宽握与窄距对握的背阔肌募集差异"
+          ],
+          "hits": [
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "相扑硬拉髋部打开与内收肌发力要点",
+            "瓦式呼吸（Valsalva Maneuver）与 360 度腹内压建立"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1212.4,
+          "embedding_ms": 1194.32,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5324,
+          "low_confidence": false,
+          "top1": false,
+          "hit3": false,
+          "rr": 0.0
+        }
+      ],
+      "out_of_kb_details": [
+        {
+          "id": "HO01",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "一水肌酸每天吃5克需要停用周期吗，会不会掉头发？",
+          "acceptable": [],
+          "hits": [
+            "力量训练前后碳水与蛋白质营养窗口及基础补给",
+            "热身与训后恢复规范",
+            "力量训练平台期突破策略与微递增技术"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 942.1,
+          "embedding_ms": 922.69,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.3286,
+          "low_confidence": true,
+          "refusal_flagged": true
+        },
+        {
+          "id": "HO02",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "膝关节半月板二级损伤术后三个月怎么安排康复步态？",
+          "acceptable": [],
+          "hits": [
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制",
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 600.21,
+          "embedding_ms": 581.21,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.3796,
+          "low_confidence": true,
+          "refusal_flagged": true
+        },
+        {
+          "id": "HO03",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "奥林匹克举重抓举和挺举的二次发力点有什么区别？",
+          "acceptable": [],
+          "hits": [
+            "相扑硬拉髋部打开与内收肌发力要点",
+            "卧推起桥、腿部驱动（Leg Drive）与握距选择",
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 643.75,
+          "embedding_ms": 623.84,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5086,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO04",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "健美备赛最后一周怎么控水控钠充碳脱脂？",
+          "acceptable": [],
+          "hits": [
+            "力量训练前后碳水与蛋白质营养窗口及基础补给",
+            "减载周（Deload）触发信号与三种降负荷执行方案",
+            "热身与训后恢复规范"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1426.2,
+          "embedding_ms": 1407.26,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.44,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO05",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "筋膜枪打在腰椎骨头和颈动脉上有什么风险？",
+          "acceptable": [],
+          "hits": [
+            "颈前深蹲手腕疼痛与上背核心抗塌陷",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 3429.4,
+          "embedding_ms": 3410.57,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.3411,
+          "low_confidence": true,
+          "refusal_flagged": true
+        },
+        {
+          "id": "HO06",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "青少年14岁开始练力量会不会影响骨骺线闭合长不高？",
+          "acceptable": [],
+          "hits": [
+            "热身与训后恢复规范",
+            "力量训练平台期突破策略与微递增技术",
+            "力量训练前后碳水与蛋白质营养窗口及基础补给"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 903.55,
+          "embedding_ms": 887.72,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.3689,
+          "low_confidence": true,
+          "refusal_flagged": true
+        },
+        {
+          "id": "HO07",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "生酮饮食期间力量训练掉力气怎么补MCT油？",
+          "acceptable": [],
+          "hits": [
+            "力量训练前后碳水与蛋白质营养窗口及基础补给",
+            "热身与训后恢复规范",
+            "力量训练平台期突破策略与微递增技术"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1627.15,
+          "embedding_ms": 1611.07,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.5027,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO08",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "跑步机坡度走和椭圆机哪个对大体重膝盖更友好？",
+          "acceptable": [],
+          "hits": [
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "深蹲技术要领与下背/膝盖痛纠错"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1149.03,
+          "embedding_ms": 1130.99,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.482,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO09",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "咖啡因氮泵每天最高安全剂量是多少毫克，晚上喝失眠怎么办？",
+          "acceptable": [],
+          "hits": [
+            "力量训练前后碳水与蛋白质营养窗口及基础补给",
+            "热身与训后恢复规范",
+            "RPE 与 RIR（保留次数）主观强度评估体系"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 933.95,
+          "embedding_ms": 913.74,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.2586,
+          "low_confidence": true,
+          "refusal_flagged": true
+        },
+        {
+          "id": "HO10",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "腹肌马甲线每天做500个卷腹能局部减掉小肚子吗？",
+          "acceptable": [],
+          "hits": [
+            "背部训练与引体向上/划船进阶",
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩",
+            "俯身杠铃划船下背酸痛与潘德勒划船（Pendlay Row）变式"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 599.5,
+          "embedding_ms": 579.72,
+          "top_bm25_score": 0.0,
+          "top_semantic_score": 0.3907,
+          "low_confidence": true,
+          "refusal_flagged": true
+        }
+      ]
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "semantic_backend": "text-embedding-3-large (3072d)",
+      "dense_fallback_count": 0,
+      "all_in_kb": {
+        "n": 30,
+        "top1_hits": 28,
+        "top1_rate": 93.3,
+        "hit3_hits": 30,
+        "hit3_rate": 100.0,
+        "mrr": 0.9611,
+        "avg_latency_ms": 974.79,
+        "median_latency_ms": 942.29
+      },
+      "dev_in_kb": {
+        "n": 0,
+        "top1_hits": 0,
+        "top1_rate": 0.0,
+        "hit3_hits": 0,
+        "hit3_rate": 0.0,
+        "mrr": 0.0,
+        "avg_latency_ms": 0.0,
+        "median_latency_ms": 0.0
+      },
+      "holdout_in_kb": {
+        "n": 0,
+        "top1_hits": 0,
+        "top1_rate": 0.0,
+        "hit3_hits": 0,
+        "hit3_rate": 0.0,
+        "mrr": 0.0,
+        "avg_latency_ms": 0.0,
+        "median_latency_ms": 0.0
+      },
+      "out_of_kb": {
+        "n": 10,
+        "low_confidence_flagged": 6,
+        "flag_rate": 60.0
+      },
+      "in_kb_details": [
+        {
+          "id": "H01",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "推杆时脚底打滑使不上劲、屁股老想离凳，下半身到底该往哪个方向蹬",
+          "acceptable": [
+            "卧推起桥、腿部驱动（Leg Drive）与握距选择"
+          ],
+          "hits": [
+            "卧推起桥、腿部驱动（Leg Drive）与握距选择",
+            "深蹲技术要领与下背/膝盖痛纠错",
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1026.07,
+          "embedding_ms": 1005.84,
+          "top_bm25_score": 9.9171,
+          "top_semantic_score": 0.5112,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H02",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "第二天肌肉胀胀的左右对称发酸，和那种一动就针扎弹响的疼怎么区分",
+          "acceptable": [
+            "延迟性肌肉酸痛（DOMS）与关节急性损伤的鉴别标准"
+          ],
+          "hits": [
+            "延迟性肌肉酸痛（DOMS）与关节急性损伤的鉴别标准",
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度",
+            "渐进超负荷与下次训练重量建议"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 985.63,
+          "embedding_ms": 966.13,
+          "top_bm25_score": 21.8723,
+          "top_semantic_score": 0.5589,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H03",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "每次拉到一半手里先抓不住杆滑脱了，但背根本没累，需要买什么配件",
+          "acceptable": [
+            "护腰带、助力带、护腕与举重鞋的使用时机规范"
+          ],
+          "hits": [
+            "俯身杠铃划船下背酸痛与潘德勒划船（Pendlay Row）变式",
+            "单臂哑铃划船抗旋转与肩胛骨全程伸缩",
+            "护腰带、助力带、护腕与举重鞋的使用时机规范"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 879.97,
+          "embedding_ms": 860.65,
+          "top_bm25_score": 8.0452,
+          "top_semantic_score": 0.4147,
+          "low_confidence": true,
+          "top1": false,
+          "hit3": true,
+          "rr": 0.3333
+        },
+        {
+          "id": "H04",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "往头顶举杆时脑门老被杆挡着、腰还往后折，怎么让杆走直线",
+          "acceptable": [
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头"
+          ],
+          "hits": [
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头",
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重",
+            "绳索三头下压与过头臂屈伸的长头拉伸刺激"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 544.21,
+          "embedding_ms": 523.98,
+          "top_bm25_score": 4.6806,
+          "top_semantic_score": 0.5259,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H05",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "憋一口气把肚子鼓成硬罐子撑住后腰，有高血压的人能这么干吗",
+          "acceptable": [
+            "瓦式呼吸（Valsalva Maneuver）与 360 度腹内压建立"
+          ],
+          "hits": [
+            "瓦式呼吸（Valsalva Maneuver）与 360 度腹内压建立",
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头",
+            "相扑硬拉髋部打开与内收肌发力要点"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 803.29,
+          "embedding_ms": 783.67,
+          "top_bm25_score": 14.1151,
+          "top_semantic_score": 0.5225,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H06",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "练完不想干等太久，把一对相反发力的动作穿插轮流做，怎么省一半时间不掉力",
+          "acceptable": [
+            "组间歇时间科学安排：复合动作与孤立动作对比"
+          ],
+          "hits": [
+            "组间歇时间科学安排：复合动作与孤立动作对比",
+            "力量训练平台期突破策略与微递增技术",
+            "背部训练与引体向上/划船进阶"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1470.63,
+          "embedding_ms": 1448.19,
+          "top_bm25_score": 8.6659,
+          "top_semantic_score": 0.5172,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H07",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "工作忙一周最多挤出四天去健身房，想每个部位一周练两遍选哪种排法性价比高",
+          "acceptable": [
+            "推拉腿（PPL）、上下肢分化与全身训练的频率对比"
+          ],
+          "hits": [
+            "推拉腿（PPL）、上下肢分化与全身训练的频率对比",
+            "双杠臂屈伸胸骨不适与胸/三头侧重调整",
+            "护腰带、助力带、护腕与举重鞋的使用时机规范"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 938.37,
+          "embedding_ms": 918.32,
+          "top_bm25_score": 15.3039,
+          "top_semantic_score": 0.6111,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H08",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "为什么大重量没必要每组都做到彻底推不动，留一两次余力效果也差不多",
+          "acceptable": [
+            "RPE 与 RIR（保留次数）主观强度评估体系"
+          ],
+          "hits": [
+            "RPE 与 RIR（保留次数）主观强度评估体系",
+            "渐进超负荷与下次训练重量建议",
+            "力量训练平台期突破策略与微递增技术"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 748.54,
+          "embedding_ms": 728.09,
+          "top_bm25_score": 54.1577,
+          "top_semantic_score": 0.5283,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H09",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "练前吃太油胃难受、不吃又容易晕，而且练完半小时不喝粉真会白练吗",
+          "acceptable": [
+            "力量训练前后碳水与蛋白质营养窗口及基础补给"
+          ],
+          "hits": [
+            "力量训练前后碳水与蛋白质营养窗口及基础补给",
+            "热身与训后恢复规范",
+            "延迟性肌肉酸痛（DOMS）与关节急性损伤的鉴别标准"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 657.0,
+          "embedding_ms": 638.05,
+          "top_bm25_score": 8.9596,
+          "top_semantic_score": 0.4635,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H10",
+          "split": "hard",
+          "category": "zero_lexical",
+          "query": "一直练5x5卡死一个月动不了，想加5公斤又推不动，除了硬冲有什么变招",
+          "acceptable": [
+            "力量训练平台期突破策略与微递增技术"
+          ],
+          "hits": [
+            "力量训练平台期突破策略与微递增技术",
+            "卧推起桥、腿部驱动（Leg Drive）与握距选择",
+            "相扑硬拉髋部打开与内收肌发力要点"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1555.51,
+          "embedding_ms": 1536.13,
+          "top_bm25_score": 18.2993,
+          "top_semantic_score": 0.631,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H11",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "不用卧推凳，站着双手往中间合拢夹紧胸肌时，手肘要不要像卧推那样反复弯伸",
+          "acceptable": [
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩"
+          ],
+          "hits": [
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩",
+            "卧推技术要领与肩前侧疼纠错",
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 594.9,
+          "embedding_ms": 576.67,
+          "top_bm25_score": 40.8895,
+          "top_semantic_score": 0.6026,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H12",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "不想像普通划船那样一直撅着腰悬空受罪，有没有每一下把杆放回地上歇口气再爆发拉的练法",
+          "acceptable": [
+            "俯身杠铃划船下背酸痛与潘德勒划船（Pendlay Row）变式"
+          ],
+          "hits": [
+            "俯身杠铃划船下背酸痛与潘德勒划船（Pendlay Row）变式",
+            "背部训练与引体向上/划船进阶",
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1218.1,
+          "embedding_ms": 1197.25,
+          "top_bm25_score": 33.0895,
+          "top_semantic_score": 0.5768,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H13",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "同样是蹲，把杆架在锁骨前面而不是背在肩后，手腕掰得痛是不是必须五指死攥住",
+          "acceptable": [
+            "颈前深蹲手腕疼痛与上背核心抗塌陷"
+          ],
+          "hits": [
+            "颈前深蹲手腕疼痛与上背核心抗塌陷",
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩",
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 987.7,
+          "embedding_ms": 966.47,
+          "top_bm25_score": 34.0792,
+          "top_semantic_score": 0.5824,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H14",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "不想像传统硬拉那样每一下从地上死拉，从站着往下放且膝盖微弯锁死拉大腿后侧，要碰地吗",
+          "acceptable": [
+            "罗马尼亚硬拉（RDL）与直腿硬拉及传统硬拉区别"
+          ],
+          "hits": [
+            "罗马尼亚硬拉（RDL）与直腿硬拉及传统硬拉区别",
+            "硬拉技术要领与腰部保护",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 843.19,
+          "embedding_ms": 823.75,
+          "top_bm25_score": 44.2275,
+          "top_semantic_score": 0.5981,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H15",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "想把大臂后侧跨过肩关节那块肌肉彻底拉长，光站在龙门架前往下压够不够",
+          "acceptable": [
+            "绳索三头下压与过头臂屈伸的长头拉伸刺激"
+          ],
+          "hits": [
+            "绳索三头下压与过头臂屈伸的长头拉伸刺激",
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩",
+            "双杠臂屈伸胸骨不适与胸/三头侧重调整"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 954.27,
+          "embedding_ms": 931.69,
+          "top_bm25_score": 24.4801,
+          "top_semantic_score": 0.5888,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H16",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "靠背调到45度斜着推，总觉得肩前束先累、上胸没感觉，是不是起桥太高抵消了倾角",
+          "acceptable": [
+            "上斜卧推角度选择与上胸针对刺激"
+          ],
+          "hits": [
+            "上斜卧推角度选择与上胸针对刺激",
+            "卧推技术要领与肩前侧疼纠错",
+            "卧推起桥、腿部驱动（Leg Drive）与握距选择"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 639.75,
+          "embedding_ms": 620.84,
+          "top_bm25_score": 26.6999,
+          "top_semantic_score": 0.6306,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H17",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "平板推大重量哑铃到最后没力气了，千万别往两侧扔，应该怎么顺势坐起来收住",
+          "acceptable": [
+            "哑铃卧推起杠收杠安全与底部拉伸幅度"
+          ],
+          "hits": [
+            "哑铃卧推起杠收杠安全与底部拉伸幅度",
+            "瓦式呼吸（Valsalva Maneuver）与 360 度腹内压建立",
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 992.69,
+          "embedding_ms": 971.81,
+          "top_bm25_score": 44.1328,
+          "top_semantic_score": 0.5658,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H18",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "不像双腿深蹲，后脚搭凳子上单腿蹲时，前脚踩近还是踩远更侧重屁股",
+          "acceptable": [
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换"
+          ],
+          "hits": [
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "相扑硬拉髋部打开与内收肌发力要点"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 733.33,
+          "embedding_ms": 713.81,
+          "top_bm25_score": 30.5346,
+          "top_semantic_score": 0.6181,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H19",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "坐着斜向上蹬大重量踏板，底部卷屁股离垫子会不会伤腰，脚放高和放低有什么区别",
+          "acceptable": [
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿"
+          ],
+          "hits": [
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制",
+            "哑铃卧推起杠收杠安全与底部拉伸幅度"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1272.68,
+          "embedding_ms": 1253.43,
+          "top_bm25_score": 26.7431,
+          "top_semantic_score": 0.6982,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H20",
+          "split": "hard",
+          "category": "adversarial_sibling",
+          "query": "两手在双腿内侧抓杆宽站距起拉，怎么避免启动时屁股先翘起来退化成直腿拉",
+          "acceptable": [
+            "相扑硬拉髋部打开与内收肌发力要点"
+          ],
+          "hits": [
+            "相扑硬拉髋部打开与内收肌发力要点",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 2260.32,
+          "embedding_ms": 2242.57,
+          "top_bm25_score": 64.1713,
+          "top_semantic_score": 0.61,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H21",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "Kick-up 安全起杠和收杠怎么操作",
+          "acceptable": [
+            "哑铃卧推起杠收杠安全与底部拉伸幅度"
+          ],
+          "hits": [
+            "哑铃卧推起杠收杠安全与底部拉伸幅度",
+            "瓦式呼吸（Valsalva Maneuver）与 360 度腹内压建立",
+            "双杠臂屈伸胸骨不适与胸/三头侧重调整"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1053.45,
+          "embedding_ms": 1030.65,
+          "top_bm25_score": 25.3077,
+          "top_semantic_score": 0.4597,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H22",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "Spread the Floor 脚尖外展 30到45度离地",
+          "acceptable": [
+            "相扑硬拉髋部打开与内收肌发力要点"
+          ],
+          "hits": [
+            "相扑硬拉髋部打开与内收肌发力要点",
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换",
+            "深蹲技术要领与下背/膝盖痛纠错"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1074.98,
+          "embedding_ms": 1054.26,
+          "top_bm25_score": 33.5717,
+          "top_semantic_score": 0.5192,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H23",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "Scoop 骨盆后倾 收下巴 小腿90度垂直",
+          "acceptable": [
+            "杠铃臀推（Hip Thrust）骨盆后倾与防下背反弓"
+          ],
+          "hits": [
+            "杠铃臀推（Hip Thrust）骨盆后倾与防下背反弓",
+            "单臂哑铃划船抗旋转与肩胛骨全程伸缩",
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 946.2,
+          "embedding_ms": 924.03,
+          "top_bm25_score": 47.8479,
+          "top_semantic_score": 0.5278,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H24",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "肩胛平面前移30度 别做倒水姿势",
+          "acceptable": [
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度"
+          ],
+          "hits": [
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度",
+            "卧推技术要领与肩前侧疼纠错",
+            "双杠臂屈伸胸骨不适与胸/三头侧重调整"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 993.08,
+          "embedding_ms": 972.95,
+          "top_bm25_score": 43.646,
+          "top_semantic_score": 0.5655,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H25",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "二头下方那块把臂围顶高的肌肉 掌心相对怎么握",
+          "acceptable": [
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重"
+          ],
+          "hits": [
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重",
+            "绳索三头下压与过头臂屈伸的长头拉伸刺激",
+            "高位下拉宽握与窄距对握的背阔肌募集差异"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 650.7,
+          "embedding_ms": 632.67,
+          "top_bm25_score": 27.1705,
+          "top_semantic_score": 0.5223,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H26",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "展示双二头肌姿态 外旋 冈下肌 小圆肌",
+          "acceptable": [
+            "弹力带与绳索面拉（Face Pull）肩袖外旋康复"
+          ],
+          "hits": [
+            "弹力带与绳索面拉（Face Pull）肩袖外旋康复",
+            "单臂哑铃划船抗旋转与肩胛骨全程伸缩",
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 821.54,
+          "embedding_ms": 799.72,
+          "top_bm25_score": 53.0029,
+          "top_semantic_score": 0.4812,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H27",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "连续两次力量下降 静息心率升高 组数砍半保留重量",
+          "acceptable": [
+            "减载周（Deload）触发信号与三种降负荷执行方案"
+          ],
+          "hits": [
+            "渐进超负荷与下次训练重量建议",
+            "减载周（Deload）触发信号与三种降负荷执行方案",
+            "RPE 与 RIR（保留次数）主观强度评估体系"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 758.23,
+          "embedding_ms": 741.96,
+          "top_bm25_score": 43.0975,
+          "top_semantic_score": 0.5475,
+          "low_confidence": false,
+          "top1": false,
+          "hit3": true,
+          "rr": 0.5
+        },
+        {
+          "id": "H28",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "机器红点对齐哪儿 屈髋位坐姿为什么比趴着好",
+          "acceptable": [
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制"
+          ],
+          "hits": [
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "硬拉技术要领与腰部保护"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 901.86,
+          "embedding_ms": 882.41,
+          "top_bm25_score": 22.7102,
+          "top_semantic_score": 0.5194,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H29",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "胸肋关节发炎 躯干前倾25度还是竖直",
+          "acceptable": [
+            "双杠臂屈伸胸骨不适与胸/三头侧重调整"
+          ],
+          "hits": [
+            "双杠臂屈伸胸骨不适与胸/三头侧重调整",
+            "颈前深蹲手腕疼痛与上背核心抗塌陷",
+            "绳索夹胸与蝴蝶机夹胸的力线与顶峰收缩"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1060.0,
+          "embedding_ms": 1039.52,
+          "top_bm25_score": 45.0758,
+          "top_semantic_score": 0.5249,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        },
+        {
+          "id": "H30",
+          "split": "hard",
+          "category": "short_jargon",
+          "query": "V把平行握沿矢状面向髋部拉 膝盖压垫卡死",
+          "acceptable": [
+            "高位下拉宽握与窄距对握的背阔肌募集差异"
+          ],
+          "hits": [
+            "高位下拉宽握与窄距对握的背阔肌募集差异",
+            "深蹲技术要领与下背/膝盖痛纠错",
+            "相扑硬拉髋部打开与内收肌发力要点"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 877.49,
+          "embedding_ms": 855.94,
+          "top_bm25_score": 60.9223,
+          "top_semantic_score": 0.5324,
+          "low_confidence": false,
+          "top1": true,
+          "hit3": true,
+          "rr": 1.0
+        }
+      ],
+      "out_of_kb_details": [
+        {
+          "id": "HO01",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "一水肌酸每天吃5克需要停用周期吗，会不会掉头发？",
+          "acceptable": [],
+          "hits": [
+            "力量训练平台期突破策略与微递增技术",
+            "组间歇时间科学安排：复合动作与孤立动作对比",
+            "延迟性肌肉酸痛（DOMS）与关节急性损伤的鉴别标准"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 604.22,
+          "embedding_ms": 585.97,
+          "top_bm25_score": 4.6167,
+          "top_semantic_score": 0.3286,
+          "low_confidence": true,
+          "refusal_flagged": true
+        },
+        {
+          "id": "HO02",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "膝关节半月板二级损伤术后三个月怎么安排康复步态？",
+          "acceptable": [],
+          "hits": [
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制",
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "延迟性肌肉酸痛（DOMS）与关节急性损伤的鉴别标准"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 685.88,
+          "embedding_ms": 664.42,
+          "top_bm25_score": 9.7829,
+          "top_semantic_score": 0.3796,
+          "low_confidence": true,
+          "refusal_flagged": true
+        },
+        {
+          "id": "HO03",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "奥林匹克举重抓举和挺举的二次发力点有什么区别？",
+          "acceptable": [],
+          "hits": [
+            "二头弯举与锤式弯举的肱肌及肱桡肌侧重",
+            "卧推起桥、腿部驱动（Leg Drive）与握距选择",
+            "罗马尼亚硬拉（RDL）与直腿硬拉及传统硬拉区别"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 733.33,
+          "embedding_ms": 715.01,
+          "top_bm25_score": 5.066,
+          "top_semantic_score": 0.5086,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO04",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "健美备赛最后一周怎么控水控钠充碳脱脂？",
+          "acceptable": [],
+          "hits": [
+            "RPE 与 RIR（保留次数）主观强度评估体系",
+            "坐姿腿屈伸与俯卧腿弯举的膝关节剪切力控制",
+            "哑铃卧推起杠收杠安全与底部拉伸幅度"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 600.32,
+          "embedding_ms": 577.59,
+          "top_bm25_score": 8.0878,
+          "top_semantic_score": 0.44,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO05",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "筋膜枪打在腰椎骨头和颈动脉上有什么风险？",
+          "acceptable": [],
+          "hits": [
+            "倒蹬腿举（Leg Press）下背离垫防腰椎代偿",
+            "哑铃侧平举防斜方肌耸肩与肩胛平面角度",
+            "颈前深蹲手腕疼痛与上背核心抗塌陷"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 858.98,
+          "embedding_ms": 837.59,
+          "top_bm25_score": 5.2748,
+          "top_semantic_score": 0.3411,
+          "low_confidence": true,
+          "refusal_flagged": true
+        },
+        {
+          "id": "HO06",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "青少年14岁开始练力量会不会影响骨骺线闭合长不高？",
+          "acceptable": [],
+          "hits": [
+            "力量训练前后碳水与蛋白质营养窗口及基础补给",
+            "力量训练平台期突破策略与微递增技术",
+            "热身与训后恢复规范"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 742.12,
+          "embedding_ms": 721.21,
+          "top_bm25_score": 5.2182,
+          "top_semantic_score": 0.3689,
+          "low_confidence": true,
+          "refusal_flagged": true
+        },
+        {
+          "id": "HO07",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "生酮饮食期间力量训练掉力气怎么补MCT油？",
+          "acceptable": [],
+          "hits": [
+            "力量训练前后碳水与蛋白质营养窗口及基础补给",
+            "力量训练平台期突破策略与微递增技术",
+            "减载周（Deload）触发信号与三种降负荷执行方案"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 967.2,
+          "embedding_ms": 941.66,
+          "top_bm25_score": 20.8767,
+          "top_semantic_score": 0.5027,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO08",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "跑步机坡度走和椭圆机哪个对大体重膝盖更友好？",
+          "acceptable": [],
+          "hits": [
+            "罗马尼亚硬拉（RDL）与直腿硬拉及传统硬拉区别",
+            "深蹲技术要领与下背/膝盖痛纠错",
+            "保加利亚分腿蹲前后脚站距与膝髋主导切换"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 932.94,
+          "embedding_ms": 912.91,
+          "top_bm25_score": 10.6803,
+          "top_semantic_score": 0.482,
+          "low_confidence": false,
+          "refusal_flagged": false
+        },
+        {
+          "id": "HO09",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "咖啡因氮泵每天最高安全剂量是多少毫克，晚上喝失眠怎么办？",
+          "acceptable": [],
+          "hits": [
+            "RPE 与 RIR（保留次数）主观强度评估体系",
+            "哑铃卧推起杠收杠安全与底部拉伸幅度",
+            "推拉腿（PPL）、上下肢分化与全身训练的频率对比"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 645.14,
+          "embedding_ms": 624.45,
+          "top_bm25_score": 3.3463,
+          "top_semantic_score": 0.2586,
+          "low_confidence": true,
+          "refusal_flagged": true
+        },
+        {
+          "id": "HO10",
+          "split": "hard",
+          "category": "near_domain_out_of_kb",
+          "query": "腹肌马甲线每天做500个卷腹能局部减掉小肚子吗？",
+          "acceptable": [],
+          "hits": [
+            "站姿杠铃推举（OHP）防塌腰与杠铃轨迹避头",
+            "力量训练前后碳水与蛋白质营养窗口及基础补给",
+            "背部训练与引体向上/划船进阶"
+          ],
+          "backend": "text-embedding-3-large (3072d)",
+          "used_dense": true,
+          "fallback_used": false,
+          "latency_ms": 1344.29,
+          "embedding_ms": 1322.06,
+          "top_bm25_score": 3.3057,
+          "top_semantic_score": 0.3907,
+          "low_confidence": true,
+          "refusal_flagged": true
+        }
+      ]
+    }
+  }
+}

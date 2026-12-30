@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitPilot · 你的智能健身私教</title>
+  <meta name="application-name" content="FitPilot AI Agent" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --sidebar-bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-2: #475569;
+      --muted: #64748b;
+      --brand: #0d9488;
+      --brand-hover: #0f766e;
+      --brand-soft: #f0fdfa;
+      --brand-border: #99f6e4;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 272px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 18px 14px 14px;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 4px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0d9488, #10b981);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-tag { font-size: 11.5px; color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+    .btn-brand {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.22);
+    }
+    .btn-brand:hover { background: var(--brand-hover); transform: translateY(-1px); }
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .btn-soft:hover { background: #e2e8f0; color: var(--text); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-2);
+    }
+    .btn-ghost:hover { background: var(--surface-soft); color: var(--text); }
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .btn-danger-soft:hover { background: #fee2e2; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    /* Main Nav */
+    .nav-group { display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 13.8px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .nav-btn:hover { background: var(--surface-soft); color: var(--text); }
+    .nav-btn.active {
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+    }
+    .nav-badge {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--muted);
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+    .nav-btn.active .nav-badge {
+      background: #ccfbf1;
+      color: var(--brand-hover);
+    }
+
+    /* Recent Chats in Sidebar */
+    .history-section {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .section-cap {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .thread-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .thread-row {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: background 0.14s ease;
+      font-family: inherit;
+    }
+    .thread-row:hover { background: var(--surface-soft); }
+    .thread-row.active { background: var(--brand-soft); }
+    .tr-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .thread-row.active .tr-title { color: var(--brand-hover); font-weight: 600; }
+    .tr-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Sidebar Footer */
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 8px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .user-pill:hover { background: var(--surface-soft); }
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f172a, #334155);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .user-info { min-width: 0; flex: 1; }
+    .user-name { font-size: 13px; font-weight: 700; }
+    .user-goal { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .dev-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .switch {
+      width: 30px;
+      height: 17px;
+      background: #cbd5e1;
+      border-radius: 99px;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    body.dev-mode .switch { background: var(--accent); }
+    body.dev-mode .switch::after { transform: translateX(13px); }
+    .dev-only { display: none !important; }
+    body.dev-mode .dev-only { display: block !important; }
+    body.dev-mode .dev-only-inline { display: inline-flex !important; }
+    .dev-only-inline { display: none !important; }
+
+    /* Main Content Container */
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .view-pane {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+    }
+    .view-pane.active { display: flex; }
+
+    /* Top Header */
+    .topbar {
+      height: 58px;
+      padding: 0 28px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      gap: 12px;
+    }
+    .top-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .top-right { display: flex; align-items: center; gap: 10px; }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+      border: 1px solid var(--brand-border);
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .stat-pill:hover { background: #ccfbf1; }
+    .dev-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      padding: 4px 9px;
+      border-radius: 99px;
+    }
+
+    /* ========= VIEW 1: AI COACH CHAT ========= */
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 24px 24px;
+    }
+    .chat-container {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Consumer Welcome Hero */
+    .welcome {
+      margin: 34px auto 12px;
+      max-width: 680px;
+      text-align: center;
+    }
+    .welcome-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+      border: 1px solid var(--brand-border);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .welcome h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+    .welcome p {
+      margin: 0 0 26px;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .starter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      text-align: left;
+    }
+    .starter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.18s ease;
+    }
+    .starter-card:hover {
+      border-color: var(--brand);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+    .sc-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .sc-ico {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+    .sc-text { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+    /* Chat Messages */
+    .msg { display: flex; gap: 12px; align-items: flex-start; }
+    .msg.user { justify-content: flex-end; }
+    .coach-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0d9488, #10b981);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.2);
+    }
+    .bubble-user {
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 18px 18px 4px 18px;
+      max-width: 78%;
+      font-size: 14.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      box-shadow: var(--shadow-xs);
+    }
+    .bubble-ai {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px 18px 18px 18px;
+      padding: 15px 18px;
+      box-shadow: var(--shadow-xs);
+      font-size: 14.5px;
+      line-height: 1.72;
+    }
+
+    /* Subtle Consumer Thinking Pill */
+    .think-box {
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .think-box summary {
+      cursor: pointer;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      background: var(--surface-soft);
+      border-radius: 99px;
+      font-weight: 500;
+      color: var(--text-2);
+      transition: background 0.14s ease;
+    }
+    .think-box summary:hover { background: #e2e8f0; }
+    .think-box summary::-webkit-details-marker { display: none; }
+    .think-steps {
+      margin: 8px 0 4px 6px;
+      padding: 0 0 0 12px;
+      border-left: 2px solid var(--border);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .spinner {
+      width: 12px;
+      height: 12px;
+      border: 2px solid #cbd5e1;
+      border-top-color: var(--brand);
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Markdown */
+    .md p { margin: 0 0 8px; }
+    .md p:last-child { margin-bottom: 0; }
+    .md ul, .md ol { margin: 6px 0 8px; padding-left: 20px; }
+    .md li { margin-bottom: 4px; }
+    .md code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--surface-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    .cite-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--brand-hover);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin: 0 2px;
+    }
+
+    /* Consumer Workout Confirm Card */
+    .confirm-card {
+      background: linear-gradient(180deg, #ffffff, #f8fafc);
+      border: 1.5px solid var(--brand-border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 4px;
+    }
+    .cc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .cc-ex { font-size: 17px; font-weight: 800; color: var(--text); }
+    .cc-date { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .cc-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .cc-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .cc-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .cc-box .k { font-size: 11px; color: var(--muted); }
+    .cc-box .v { font-size: 16px; font-weight: 800; margin-top: 2px; color: var(--text); }
+    .cc-reps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-2);
+      margin-bottom: 14px;
+    }
+    .rep-chip {
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+    }
+    .cc-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cc-btns { display: flex; gap: 8px; }
+    .cc-diff {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: #92400e;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .expired-notice {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 0 0 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.08);
+    }
+    .expired-notice-close {
+      background: transparent;
+      border: none;
+      color: #b45309;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+      padding: 2px 4px;
+      flex-shrink: 0;
+    }
+    .global-expired-bar {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 22px 0;
+      background: var(--bg);
+      z-index: 15;
+    }
+    .global-expired-bar.show { display: flex; }
+    .global-expired-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.12);
+    }
+    .global-expired-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-amber {
+      background: #d97706;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-amber:hover { background: #b45309; }
+    .btn-amber-ghost {
+      background: rgba(255, 255, 255, 0.75);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-amber-ghost:hover { background: #fff; }
+
+    /* Interactive Generative UI Workout Slider Form (Zhilians-style) */
+    .wf-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #d1fae5;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.08);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .wf-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .wf-title { font-size: 15px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; }
+    .wf-ref {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+    .wf-row2 {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .wf-field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .wf-field input[type="text"], .wf-field input[type="date"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+    .wf-field input:focus { border-color: var(--brand); }
+    .wf-slider-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+    .wf-slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .wf-slider-label { font-size: 12px; font-weight: 700; color: var(--text-2); }
+    .wf-val-group { display: flex; align-items: center; gap: 6px; }
+    .wf-val-big { font-size: 17px; font-weight: 800; color: var(--brand-hover); min-width: 62px; text-align: center; }
+    .wf-step-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wf-step-btn:hover { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-hover); }
+    .wf-unit-seg { display: inline-flex; background: #f1f5f9; border-radius: 8px; padding: 2px; gap: 2px; }
+    .wf-unit-seg button {
+      border: none;
+      background: transparent;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .wf-unit-seg button.active { background: #fff; color: var(--brand-hover); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .wf-range {
+      width: 100%;
+      accent-color: var(--brand);
+      cursor: pointer;
+      height: 6px;
+    }
+    .wf-sets-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 12px;
+    }
+    .wf-set-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--brand-soft);
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-hover);
+    }
+    .wf-set-chip button {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: none;
+      background: #fff;
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .wf-set-chip button:hover { background: var(--brand); color: #fff; }
+    .wf-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .wf-vol { font-size: 12.5px; color: var(--text-2); font-weight: 600; }
+    .wf-vol strong { color: var(--brand-hover); font-size: 15px; }
+    .wf-saved-banner {
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    /* Dev Trace Drawer (only visible in Developer Mode) */
+    details.trace-box {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.5px;
+      color: var(--accent);
+    }
+    details.trace-box summary { cursor: pointer; font-weight: 600; }
+    details.trace-box pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 11px;
+      margin: 8px 0 0;
+    }
+
+    /* Chat Composer */
+    .composer-area {
+      padding: 10px 24px 18px;
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0), var(--bg) 28%);
+      flex-shrink: 0;
+    }
+    .composer-inner { max-width: 780px; margin: 0 auto; }
+    .quick-chips {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+    .q-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .q-chip:hover {
+      border-color: var(--brand);
+      color: var(--brand-hover);
+      background: var(--brand-soft);
+    }
+    .composer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 6px 8px 6px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.16s ease;
+    }
+    .composer-box:focus-within {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
+    }
+    .composer-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 14.5px;
+      background: transparent;
+      color: var(--text);
+      padding: 6px 0;
+      font-family: inherit;
+    }
+    .composer-box input::placeholder { color: #94a3b8; }
+    .send-round {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .send-round:hover { background: var(--brand-hover); }
+    .send-round.stop { background: #ef4444; }
+    .send-round.stop:hover { background: #dc2626; }
+
+    /* ========= VIEW 2: TRAINING DASHBOARD ========= */
+    .page-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px 36px;
+    }
+    .page-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+    }
+    .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 26px; font-weight: 800; margin-top: 6px; letter-spacing: -0.5px; }
+    .kpi-sub { font-size: 11.5px; color: var(--brand); margin-top: 4px; font-weight: 600; }
+
+    .dash-two-col {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-xs);
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+    .panel-title { font-size: 15.5px; font-weight: 700; }
+    .select-clean {
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      font-family: inherit;
+    }
+
+    /* PR List */
+    .pr-list { display: flex; flex-direction: column; gap: 10px; }
+    .pr-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pr-item:hover { border-color: var(--brand); background: var(--brand-soft); }
+    .pr-name { font-size: 14px; font-weight: 700; }
+    .pr-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .pr-weight {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+    /* SVG Chart Box */
+    .chart-box {
+      width: 100%;
+      height: 215px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Workout Log Table */
+    .log-list { display: flex; flex-direction: column; gap: 10px; }
+    .log-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .lr-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .lr-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .lr-title { font-size: 14.5px; font-weight: 700; }
+    .lr-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .lr-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip-data {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+    .icon-del {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+      transition: all 0.14s ease;
+    }
+    .icon-del:hover { background: var(--danger-soft); color: var(--danger); }
+
+    /* ========= VIEW 3: PROFILE ========= */
+    .profile-wrap { max-width: 680px; margin: 0 auto; width: 100%; }
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .field input, .field textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.15s ease;
+    }
+    .field input:focus, .field textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .preset-chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-2);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .preset-chip:hover, .preset-chip.selected {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand-hover);
+    }
+
+    /* Manual Log Modal */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+    }
+    .modal-mask.open { display: flex; }
+    .modal-box {
+      width: 440px;
+      max-width: 92vw;
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-box h3 { margin: 0 0 16px; font-size: 17px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Mobile bottom nav (hidden on desktop) */
+    .mobile-nav {
+      display: none;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 6px 10px;
+      justify-content: space-around;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .m-nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .m-nav-btn.active {
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+    }
+
+    @media (max-width: 960px) {
+      .sidebar { width: 220px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .dash-two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .sidebar { display: none; }
+      .starter-grid { grid-template-columns: 1fr; }
+      .mobile-nav { display: flex; }
+      .topbar { padding: 0 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.5 6.5h11M6.5 17.5h11M3 10v4M21 10v4M6 8v8M18 8v8M9 12h6"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">FitPilot</div>
+        <div class="brand-tag">你的智能健身私教</div>
+      </div>
+    </div>
+
+    <button class="btn btn-brand" id="newChatBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+      开启新对话
+    </button>
+
+    <nav class="nav-group">
+      <button class="nav-btn active" data-view="chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        AI 私教对话
+      </button>
+      <button class="nav-btn" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        训练数据看板
+        <span class="nav-badge" id="navWorkoutCount">0</span>
+      </button>
+      <button class="nav-btn" data-view="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+        个人健身档案
+      </button>
+    </nav>
+
+    <div class="history-section">
+      <div class="section-cap">
+        <span>最近对话</span>
+      </div>
+      <div class="thread-list" id="threadList">
+        <div style="font-size:12px; color:var(--muted); padding:6px;">还没有历史对话</div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-pill" id="userPill" title="编辑个人健身档案">
+        <div class="user-avatar" id="userAvatar">客</div>
+        <div class="user-info">
+          <div class="user-name" id="userDisplayName">个人访客空间</div>
+          <div class="user-goal" id="sideGoalText">目标：加载中...</div>
+        </div>
+      </div>
+      <div class="dev-toggle" id="devToggle" title="开启后可查看模型参数、首字耗时与工具调用 Trace（适合面试演示）">
+        <span>开发者调试视图</span>
+        <div class="switch"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <div id="globalExpiredBar" class="global-expired-bar"></div>
+    <!-- VIEW 1: AI COACH -->
+    <section class="view-pane active" id="view-chat">
+      <header class="topbar">
+        <div class="top-title">
+          <span id="chatHeaderTitle">AI 私教对话</span>
+          <span class="dev-badge dev-only-inline" id="devModelBadge">连接中...</span>
+        </div>
+        <div class="top-right">
+          <button class="stat-pill" id="topStatPill" title="点击查看训练数据看板">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span id="topStatText">查看我的训练数据</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="chat-scroll" id="chatScroll">
+        <div class="chat-container" id="chatBox">
+          <!-- Welcome Hero rendered dynamically -->
+        </div>
+      </div>
+
+      <footer class="composer-area">
+        <div class="composer-inner">
+          <div class="quick-chips">
+            <button class="q-chip" data-fill="今天卧推 60 公斤，三组，分别 10、9、8 次">🏋️ 记卧推</button>
+            <button class="q-chip" data-fill="我上次卧推做了多少？">📋 查上次成绩</button>
+            <button class="q-chip" data-fill="我最近卧推进步了吗？下次要不要加重量？">📈 看进步与加重</button>
+            <button class="q-chip" data-fill="我上次卧推做完感觉肩前侧疼，今天该怎么练？">🩺 疼痛动作调整</button>
+          </div>
+          <div class="composer-box">
+            <input id="msgInput" placeholder="告诉我今天练了什么，或问我动作纠错、训练计划..." autocomplete="off" />
+            <button class="send-round" id="sendOrStopBtn" title="发送">
+              <svg id="sendIco" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+              </svg>
+              <svg id="stopIco" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="6" width="12" height="12" rx="2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- VIEW 2: TRAINING DASHBOARD -->
+    <section class="view-pane" id="view-dashboard">
+      <header class="topbar">
+        <div class="top-title">训练数据看板</div>
+        <div class="top-right">
+          <button class="btn btn-brand" id="openManualBtn" style="padding:7px 14px; font-size:13px;">+ 手动记一次训练</button>
+        </div>
+      </header>
+      <div class="page-scroll">
+        <div class="page-inner">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">累计训练次数</div>
+              <div class="kpi-val" id="kpiSessions">0</div>
+              <div class="kpi-sub">已确认入库记录</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">累计总训练容量</div>
+              <div class="kpi-val" id="kpiVolume">0 kg</div>
+              <div class="kpi-sub">重量 × 次数累计</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">累计完成组数</div>
+              <div class="kpi-val" id="kpiSets">0 组</div>
+              <div class="kpi-sub">稳步积累训练量</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">打卡活跃天数</div>
+              <div class="kpi-val" id="kpiDays">0 天</div>
+              <div class="kpi-sub">持续自律打卡</div>
+            </div>
+          </div>
+
+          <div class="dash-two-col">
+            <div class="panel">
+              <div class="panel-head">
+                <div class="panel-title">动作进步趋势（总容量 kg）</div>
+                <select class="select-clean" id="chartExSelect"></select>
+              </div>
+              <div class="chart-box" id="trendChartBox">
+                <span style="color:var(--muted); font-size:13px;">记录 1 次以上训练后将自动绘制进步曲线</span>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div class="panel-title">个人最佳纪录 (PR)</div>
+              </div>
+              <div class="pr-list" id="prList">
+                <div style="color:var(--muted); font-size:13px;">暂无 PR 数据</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title">全部训练日志</div>
+              <span style="font-size:12px; color:var(--muted);">与 AI 私教实时共享 · 可直接删除误记</span>
+            </div>
+            <div class="log-list" id="fullLogList">
+              <div style="color:var(--muted); font-size:13px;">暂无训练记录，可以在对话里告诉私教，或点击右上角手动记录。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: USER PROFILE -->
+    <section class="view-pane" id="view-profile">
+      <header class="topbar">
+        <div class="top-title">个人健身档案</div>
+      </header>
+      <div class="page-scroll">
+        <div class="profile-wrap">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">定制你的专属训练背景</div>
+                <div style="font-size:12.5px; color:var(--muted); margin-top:3px;">AI 私教在给你出加重建议、动作调整和分化计划时，会自动参考这里的档案。</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>当前训练目标</label>
+              <div class="preset-row" id="goalPresets">
+                <button class="preset-chip" type="button" data-val="力量与增肌结合">力量与增肌结合</button>
+                <button class="preset-chip" type="button" data-val="力量突破">力量突破</button>
+                <button class="preset-chip" type="button" data-val="增肌塑形">增肌塑形</button>
+                <button class="preset-chip" type="button" data-val="减脂与体态改善">减脂与体态改善</button>
+              </div>
+              <input id="pfGoal" placeholder="输入自定义训练目标" />
+            </div>
+
+            <div class="field">
+              <label>当前训练分化计划</label>
+              <div class="preset-row" id="splitPresets">
+                <button class="preset-chip" type="button" data-val="胸背肩腿四分化 + 有氧">胸背肩腿四分化 + 有氧</button>
+                <button class="preset-chip" type="button" data-val="推拉腿三分化 (PPL)">推拉腿三分化 (PPL)</button>
+                <button class="preset-chip" type="button" data-val="上肢 / 下肢四练">上肢 / 下肢四练</button>
+              </div>
+              <input id="pfSplit" placeholder="输入你的分化安排" />
+            </div>
+
+            <div class="field">
+              <label>当前体重（kg，选填）</label>
+              <input id="pfWeight" type="number" step="0.1" placeholder="例如：72.5" />
+            </div>
+
+            <div class="field">
+              <label>伤病史或动作注意事项</label>
+              <textarea id="pfInjury" rows="3" placeholder="例如：右肩前侧卧推时偶有不适，注意充分热身；或填写“无特殊伤病”"></textarea>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end;">
+              <button class="btn btn-brand" id="saveProfileBtn">保存个人档案</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Mobile Navigation Bar -->
+    <nav class="mobile-nav" aria-label="移动端导航">
+      <button class="m-nav-btn active" data-view="chat">💬 AI 私教</button>
+      <button class="m-nav-btn" data-view="dashboard">📊 训练看板</button>
+      <button class="m-nav-btn" data-view="profile">🎯 个人档案</button>
+    </nav>
+  </main>
+
+  <!-- Manual Workout Modal -->
+  <div class="modal-mask" id="manualModal">
+    <div class="modal-box">
+      <h3>手动记录一次训练</h3>
+      <div class="field">
+        <label>训练动作</label>
+        <input id="mExercise" placeholder="如：卧推、深蹲、硬拉、引体向上" />
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>日期</label>
+          <input id="mDate" type="date" />
+        </div>
+        <div class="field">
+          <label>重量</label>
+          <div style="display:flex; gap:6px;">
+            <input id="mWeight" type="number" step="0.5" placeholder="60" style="flex:1;" />
+            <select id="mUnit" class="select-clean">
+              <option value="kg">kg</option>
+              <option value="lb">lb</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label>每组次数（用空格或逗号分隔）</label>
+        <input id="mReps" placeholder="如：10 9 8" />
+      </div>
+      <div class="field">
+        <label>备注（选填）</label>
+        <input id="mNotes" placeholder="如：最后一组接近力竭，感觉胸肌泵感很好" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-soft" id="closeManualBtn">取消</button>
+        <button class="btn btn-brand" id="submitManualBtn">保存记录</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let userId = "";
+    const THREAD_KEY = "fitpilot_active_thread_id";
+    const DEV_KEY = "fitpilot_dev_mode";
+
+    let threadId = localStorage.getItem(THREAD_KEY) || newThreadId();
+    let abortCtrl = null;
+    let isStreaming = false;
+    let dashboardData = null;
+
+    const chatScroll = document.getElementById("chatScroll");
+    const chatBox = document.getElementById("chatBox");
+    const msgInput = document.getElementById("msgInput");
+    const sendOrStopBtn = document.getElementById("sendOrStopBtn");
+    const sendIco = document.getElementById("sendIco");
+    const stopIco = document.getElementById("stopIco");
+    const threadListEl = document.getElementById("threadList");
+    const chatHeaderTitle = document.getElementById("chatHeaderTitle");
+
+    function newThreadId() {
+      return "thread-" + Math.random().toString(16).slice(2, 10);
+    }
+
+    function setThread(id, title) {
+      threadId = id;
+      localStorage.setItem(THREAD_KEY, id);
+      if (title) chatHeaderTitle.textContent = title;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Developer mode toggle (hidden by default for clean user UX)
+    if (localStorage.getItem(DEV_KEY) === "1") {
+      document.body.classList.add("dev-mode");
+    }
+    document.getElementById("devToggle").onclick = () => {
+      const enabled = document.body.classList.toggle("dev-mode");
+      localStorage.setItem(DEV_KEY, enabled ? "1" : "0");
+      showToast(enabled ? "已开启开发者调试视图（展示 Trace 与模型指标）" : "已切换为纯净用户视图");
+    };
+
+    // View Navigation
+    function switchView(viewName) {
+      document.querySelectorAll(".nav-btn, .m-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
+      document.querySelectorAll(".view-pane").forEach(p => p.classList.toggle("active", p.id === "view-" + viewName));
+      if (viewName === "dashboard") loadDashboard();
+      if (viewName === "profile") loadProfile();
+    }
+    document.querySelectorAll(".nav-btn, .m-nav-btn").forEach(b => b.onclick = () => switchView(b.dataset.view));
+    document.getElementById("topStatPill").onclick = () => switchView("dashboard");
+    document.getElementById("userPill").onclick = () => switchView("profile");
+
+    // Greeting helper
+    function getGreeting() {
+      const h = new Date().getHours();
+      if (h < 11) return "早上好，今天准备练什么？";
+      if (h < 14) return "中午好，今天准备练什么？";
+      if (h < 19) return "下午好，今天准备练什么？";
+      return "晚上好，今天训练状态怎么样？";
+    }
+
+    function renderWelcome() {
+      chatHeaderTitle.textContent = "AI 私教对话";
+      chatBox.innerHTML = `
+        <div class="welcome" id="welcomeHero">
+          <div class="welcome-badge">✦ 你的全天候个人健身伙伴</div>
+          <h1>${getGreeting()}</h1>
+          <p>用自然语言随手记录训练，我会帮你跟踪每一次个人突破（PR），并结合你的历史表现与运动科学指南给出靠谱建议。</p>
+          <div class="starter-grid">
+            <div class="starter-card" data-q="今天卧推 60 公斤，三组，分别 10、9、8 次">
+              <div class="sc-head"><span class="sc-ico">🏋️</span>快速记一组训练</div>
+              <div class="sc-text">“今天卧推 60 公斤，三组，分别 10、9、8 次”</div>
+            </div>
+            <div class="starter-card" data-q="我最近卧推进步了吗？下次要不要加重量？">
+              <div class="sc-head"><span class="sc-ico">📈</span>看看最近有没有进步</div>
+              <div class="sc-text">“我最近卧推进步了吗？下次要不要加重量？”</div>
+            </div>
+            <div class="starter-card" data-q="我上次卧推做完感觉肩前侧疼，今天该怎么练？">
+              <div class="sc-head"><span class="sc-ico">🩺</span>动作酸痛怎么调整</div>
+              <div class="sc-text">“我上次卧推做完感觉肩前侧疼，今天该怎么练？”</div>
+            </div>
+            <div class="starter-card" data-q="胸背肩腿四分化怎么排有氧？">
+              <div class="sc-head"><span class="sc-ico">📅</span>规划分化与有氧</div>
+              <div class="sc-text">“胸背肩腿四分化怎么排有氧？”</div>
+            </div>
+          </div>
+        </div>
+      `;
+      chatBox.querySelectorAll(".starter-card").forEach(el => {
+        el.onclick = () => sendMessage(el.dataset.q);
+      });
+    }
+
+    function renderMarkdown(raw) {
+      let html = escapeHtml(raw || "");
+      // Convert [来源：fitness_kb#章节名] into clean consumer book citation pill
+      html = html.replace(/\[来源[：:]([^\]]+)\]/g, (_, src) => {
+        const idx = src.indexOf("#");
+        const title = (idx >= 0 ? src.slice(idx + 1) : src).trim();
+        return `<span class="cite-pill">📖 《${title}》</span>`;
+      });
+      html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+      html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      const lines = html.split("\n");
+      let out = "", inUl = false, inOl = false;
+      const close = () => {
+        if (inUl) { out += "</ul>"; inUl = false; }
+        if (inOl) { out += "</ol>"; inOl = false; }
+      };
+      for (const line of lines) {
+        const t = line.trim();
+        if (!t) { close(); continue; }
+        const ulm = t.match(/^[-•]\s+(.*)$/);
+        const olm = t.match(/^\d+[.、]\s+(.*)$/);
+        if (ulm) {
+          if (inOl) { out += "</ol>"; inOl = false; }
+          if (!inUl) { out += "<ul>"; inUl = true; }
+          out += `<li>${ulm[1]}</li>`;
+        } else if (olm) {
+          if (inUl) { out += "</ul>"; inUl = false; }
+          if (!inOl) { out += "<ol>"; inOl = true; }
+          out += `<li>${olm[1]}</li>`;
+        } else {
+          close();
+          out += `<p>${t}</p>`;
+        }
+      }
+      close();
+      return out || "<p></p>";
+    }
+
+    function scrollBottom() {
+      chatScroll.scrollTop = chatScroll.scrollHeight;
+    }
+
+    function renderWorkoutFormCard(form, container) {
+      if (!form) return;
+      let weight = Number(form.weight ?? 60);
+      if (!Number.isFinite(weight) || weight <= 0) weight = 60;
+      let unit = form.unit === "lb" ? "lb" : "kg";
+      let reps = Array.isArray(form.reps_per_set) && form.reps_per_set.length
+        ? form.reps_per_set.map(r => Math.max(1, parseInt(r, 10) || 8))
+        : [8, 8, 8, 8];
+      let defaultRep = reps[0] || 8;
+
+      const card = document.createElement("div");
+      card.className = "wf-card";
+
+      const ref = form.last_reference;
+      const refHtml = ref
+        ? `<span class="wf-ref">上次参考：${escapeHtml(String(ref.weight))}${escapeHtml(ref.unit)} × ${ref.sets_count}组</span>`
+        : `<span class="wf-ref">滑动即可快速补全</span>`;
+
+      card.innerHTML = `
+        <div class="wf-head">
+          <div class="wf-title">🏋️ 交互式训练记录表单</div>
+          ${refHtml}
+        </div>
+        <div class="wf-row2">
+          <div class="wf-field">
+            <label>训练动作</label>
+            <input type="text" class="wf-ex" value="${escapeHtml(form.exercise || "卧推")}" placeholder="例如：卧推、深蹲" />
+          </div>
+          <div class="wf-field">
+            <label>训练日期</label>
+            <input type="date" class="wf-date" value="${escapeHtml(form.workout_date || new Date().toISOString().slice(0, 10))}" />
+          </div>
+        </div>
+        <div class="wf-slider-box">
+          <div class="wf-slider-top">
+            <span class="wf-slider-label">训练重量</span>
+            <div class="wf-val-group">
+              <button type="button" class="wf-step-btn wf-w-dec">-2.5</button>
+              <span class="wf-val-big wf-w-disp"></span>
+              <button type="button" class="wf-step-btn wf-w-inc">+2.5</button>
+              <div class="wf-unit-seg">
+                <button type="button" data-u="kg" class="${unit === "kg" ? "active" : ""}">kg</button>
+                <button type="button" data-u="lb" class="${unit === "lb" ? "active" : ""}">lb</button>
+              </div>
+            </div>
+          </div>
+          <input type="range" class="wf-range wf-w-range" min="2.5" max="${unit === "lb" ? 500 : 250}" step="2.5" value="${weight}" />
+        </div>
+        <div class="wf-slider-box">
+          <div class="wf-slider-top">
+            <span class="wf-slider-label">组数与每组次数（可单独微调递减组）</span>
+            <div class="wf-val-group">
+              <span class="wf-slider-label">组数：<strong class="wf-s-disp">${reps.length}</strong> 组</span>
+              <span class="wf-slider-label" style="margin-left:8px;">统一次数：<strong class="wf-r-disp">${defaultRep}</strong> 次</span>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <input type="range" class="wf-range wf-s-range" min="1" max="10" step="1" value="${reps.length}" />
+            <input type="range" class="wf-range wf-r-range" min="1" max="30" step="1" value="${defaultRep}" />
+          </div>
+          <div class="wf-sets-grid"></div>
+        </div>
+        <div class="wf-foot">
+          <div class="wf-vol">预计总容量：<strong class="wf-vol-val">0 kg</strong></div>
+          <div class="cc-btns">
+            <button type="button" class="btn btn-brand wf-submit">确认并保存</button>
+            <button type="button" class="btn btn-soft wf-cancel">收起</button>
+          </div>
+        </div>
+      `;
+
+      const wRange = card.querySelector(".wf-w-range");
+      const wDisp = card.querySelector(".wf-w-disp");
+      const sRange = card.querySelector(".wf-s-range");
+      const sDisp = card.querySelector(".wf-s-disp");
+      const rRange = card.querySelector(".wf-r-range");
+      const rDisp = card.querySelector(".wf-r-disp");
+      const setsGrid = card.querySelector(".wf-sets-grid");
+      const volVal = card.querySelector(".wf-vol-val");
+
+      function syncUI() {
+        const maxW = unit === "lb" ? 500 : 250;
+        wRange.max = String(maxW);
+        if (weight > maxW) weight = maxW;
+        if (weight < 2.5) weight = 2.5;
+        wRange.value = String(weight);
+        wDisp.textContent = `${weight} ${unit}`;
+        sDisp.textContent = String(reps.length);
+        rDisp.textContent = String(defaultRep);
+
+        setsGrid.innerHTML = "";
+        reps.forEach((repVal, idx) => {
+          const chip = document.createElement("div");
+          chip.className = "wf-set-chip";
+          chip.innerHTML = `
+            <span>第${idx + 1}组</span>
+            <button type="button" data-d="-1">−</button>
+            <span>${repVal}次</span>
+            <button type="button" data-d="1">+</button>
+          `;
+          chip.querySelectorAll("button").forEach(btn => {
+            btn.onclick = () => {
+              const delta = parseInt(btn.dataset.d, 10);
+              reps[idx] = Math.max(1, Math.min(100, reps[idx] + delta));
+              syncUI();
+            };
+          });
+          setsGrid.appendChild(chip);
+        });
+
+        const factor = unit === "lb" ? 0.45359237 : 1;
+        const totalVol = reps.reduce((acc, r) => acc + weight * factor * r, 0);
+        volVal.textContent = `${Math.round(totalVol * 10) / 10} kg`;
+      }
+
+      wRange.oninput = () => { weight = parseFloat(wRange.value); syncUI(); };
+      card.querySelector(".wf-w-dec").onclick = () => { weight = Math.max(2.5, Math.round((weight - 2.5) * 10) / 10); syncUI(); };
+      card.querySelector(".wf-w-inc").onclick = () => { weight = Math.round((weight + 2.5) * 10) / 10; syncUI(); };
+      card.querySelectorAll(".wf-unit-seg button").forEach(btn => {
+        btn.onclick = () => {
+          unit = btn.dataset.u;
+          card.querySelectorAll(".wf-unit-seg button").forEach(b => b.classList.toggle("active", b === btn));
+          syncUI();
+        };
+      });
+      sRange.oninput = () => {
+        const targetN = parseInt(sRange.value, 10);
+        while (reps.length < targetN) reps.push(defaultRep);
+        if (reps.length > targetN) reps = reps.slice(0, targetN);
+        syncUI();
+      };
+      rRange.oninput = () => {
+        defaultRep = parseInt(rRange.value, 10);
+        reps = reps.map(() => defaultRep);
+        syncUI();
+      };
+      card.querySelector(".wf-cancel").onclick = () => card.remove();
+
+      const submitBtn = card.querySelector(".wf-submit");
+      submitBtn.onclick = async () => {
+        const exName = card.querySelector(".wf-ex").value.trim();
+        const wDate = card.querySelector(".wf-date").value;
+        if (!exName) {
+          alert("请填写训练动作名称");
+          return;
+        }
+        submitBtn.disabled = true;
+        submitBtn.textContent = "保存中...";
+        try {
+          const res = await fetch("/api/chat/submit_form", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              thread_id: threadId,
+              draft_id: form.draft_id || ("form-" + Math.random().toString(16).slice(2, 10)),
+              exercise: exName,
+              workout_date: wDate,
+              weight,
+              unit,
+              reps_per_set: reps,
+              notes: form.notes || ""
+            })
+          });
+          if (!res.ok) throw new Error("保存失败");
+          const saved = await res.json();
+          card.innerHTML = `<div class="wf-saved-banner">✅ ${escapeHtml(saved.message)}</div>`;
+          loadDashboard();
+          refreshThreads();
+        } catch (err) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "确认并保存";
+          alert("提交失败，请重试");
+        }
+      };
+
+      syncUI();
+      container.appendChild(card);
+    }
+
+    const activeGlobalNoticeThreads = new Set();
+
+    function renderGlobalExpiredTasks(items) {
+      const bar = document.getElementById("globalExpiredBar");
+      if (!bar) return;
+      bar.innerHTML = "";
+      activeGlobalNoticeThreads.clear();
+      if (!Array.isArray(items) || items.length === 0) {
+        bar.classList.remove("show");
+        return;
+      }
+      bar.classList.add("show");
+      items.forEach(item => {
+        activeGlobalNoticeThreads.add(item.thread_id);
+        const row = document.createElement("div");
+        row.className = "global-expired-item";
+        row.innerHTML = `
+          <div><strong>⚠️ 未完成任务提醒：</strong>${escapeHtml(item.notice)}</div>
+          <div class="global-expired-actions">
+            <button type="button" class="btn-amber" data-act="relog">一键补记</button>
+            <button type="button" class="btn-amber-ghost" data-act="dismiss">我知道了</button>
+          </div>
+        `;
+        const dismissItem = async () => {
+          activeGlobalNoticeThreads.delete(item.thread_id);
+          row.remove();
+          if (!bar.children.length) bar.classList.remove("show");
+          try {
+            await fetch(`/api/pending-tasks/${encodeURIComponent(item.thread_id)}/dismiss`, { method: "POST" });
+          } catch {}
+        };
+        row.querySelector('[data-act="dismiss"]').onclick = dismissItem;
+        row.querySelector('[data-act="relog"]').onclick = async () => {
+          await dismissItem();
+          switchView("chat");
+          const ex = item.exercise && item.exercise !== "训练" ? item.exercise : "卧推";
+          sendMessage(`我想记录${ex}`);
+        };
+        bar.appendChild(row);
+      });
+    }
+
+    function showExpiredNotice(message, targetContainer = chatBox, prepend = false) {
+      if (!message) return;
+      const box = document.createElement("div");
+      box.className = "expired-notice";
+      box.innerHTML = `
+        <div><strong>⚠️ 未完成任务提醒：</strong>${escapeHtml(message)}</div>
+        <button class="expired-notice-close" title="关闭提示">×</button>
+      `;
+      box.querySelector(".expired-notice-close").onclick = () => box.remove();
+      if (prepend && targetContainer.firstChild) {
+        targetContainer.insertBefore(box, targetContainer.firstChild);
+      } else {
+        targetContainer.appendChild(box);
+      }
+    }
+
+    function renderConfirmCard(payload, container) {
+      const draft = payload?.draft;
+      if (!draft) {
+        container.innerHTML = renderMarkdown(payload?.message || "");
+        return;
+      }
+      const isDelete = payload?.type === "workout_delete_confirm" || draft.pending_action === "delete";
+      const isUpdate = !isDelete && (payload?.type === "workout_update_confirm" || draft.target_record_id != null);
+      const sets = draft.sets || [];
+      const firstWeight = sets[0] ? `${sets[0].weight} ${sets[0].unit}` : "-";
+      const totalVolume = sets.reduce((acc, s) => {
+        const kg = s.unit === "lb" ? s.weight * 0.45359237 : s.weight;
+        return acc + kg * s.reps;
+      }, 0);
+      const repsHtml = sets.map((s, i) => `<span class="rep-chip">第 ${i + 1} 组 · ${s.reps} 次</span>`).join("");
+      const diffHtml = isDelete
+        ? `<div class="cc-diff" style="background:#fef2f2; border-color:#f87171; color:#991b1b;"><strong>⚠️ 软删除确认（编号 #${escapeHtml(String(draft.target_record_id))}）：</strong>确认后将标记为弃用（<code>is_deleted = 1</code>），不再计入看板与 PR，绝不物理删库。</div>`
+        : (isUpdate && draft.previous_summary
+          ? `<div class="cc-diff"><strong>修改前原记录（#${escapeHtml(String(draft.target_record_id))}）：</strong>${escapeHtml(draft.previous_summary)}</div>`
+          : "");
+
+      const card = document.createElement("div");
+      card.className = "confirm-card";
+      if (isDelete) {
+        card.style.borderColor = "#fca5a5";
+        card.style.background = "#fff5f5";
+      }
+      const tagText = isDelete ? "请确认作废此记录" : (isUpdate ? "请确认修改对比" : "请确认本次记录");
+      const tagStyle = isDelete ? 'style="color:#b91c1c; background:#fee2e2; border-color:#fca5a5;"' : "";
+      const btnsHtml = isDelete
+        ? `
+            <button class="btn btn-danger-soft" style="background:#dc2626; color:#fff; border-color:#dc2626;" data-act="confirm">确认移除</button>
+            <button class="btn btn-soft" data-act="cancel">保留不删</button>
+          `
+        : `
+            <button class="btn btn-brand" data-act="confirm">${isUpdate ? "确认修改" : "确认保存"}</button>
+            <button class="btn btn-soft" data-act="modify">继续调整</button>
+            <button class="btn btn-danger-soft" data-act="cancel">放弃</button>
+          `;
+
+      card.innerHTML = `
+        <div class="cc-top">
+          <div>
+            <div class="cc-ex">${escapeHtml(draft.exercise)}</div>
+            <div class="cc-date">训练日期：${escapeHtml(draft.workout_date)}</div>
+          </div>
+          <span class="cc-tag" ${tagStyle}>${tagText}</span>
+        </div>
+        ${diffHtml}
+        <div class="cc-metrics">
+          <div class="cc-box"><div class="k">${isUpdate ? "修改后重量" : "训练重量"}</div><div class="v">${escapeHtml(firstWeight)}</div></div>
+          <div class="cc-box"><div class="k">总组数</div><div class="v">${sets.length} 组</div></div>
+          <div class="cc-box"><div class="k">总训练容量</div><div class="v">${Math.round(totalVolume * 10) / 10} kg</div></div>
+        </div>
+        <div class="cc-reps">${repsHtml}</div>
+        <div class="cc-actions">
+          <span class="dev-only" style="font-family:monospace; font-size:11px; color:var(--muted);">${(isUpdate || isDelete) ? "record_id: #" + escapeHtml(String(draft.target_record_id)) : "draft_id: " + escapeHtml(draft.draft_id)}</span>
+          <div class="cc-btns">
+            ${btnsHtml}
+          </div>
+        </div>
+      `;
+      card.querySelector('[data-act="confirm"]').onclick = () => sendMessage(isDelete ? "确认删除" : "确认");
+      card.querySelector('[data-act="cancel"]').onclick = () => sendMessage("取消");
+      const modBtn = card.querySelector('[data-act="modify"]');
+      if (modBtn) {
+        modBtn.onclick = () => {
+          msgInput.value = "把重量改成 ";
+          msgInput.focus();
+        };
+      }
+      container.innerHTML = "";
+      container.appendChild(card);
+    }
+
+    function friendlyStepText(ev, payload) {
+      if (ev === "stage") {
+        if (payload.step === "parse") return "正在理解你的需求";
+        const m = {
+          log_workout: "整理训练参数卡片",
+          update_workout: "生成修改前后对比确认卡片",
+          delete_workout: "生成软删除风险确认卡片",
+          query_last_workout: "翻阅你的历史训练记录",
+          query_progress: "计算该动作 PR 与近期趋势",
+          agentic_rag: "结合你的档案、历史表现与运动科学指南",
+          fitness_qa: "检索运动科学知识指南",
+          duplicate_confirm: "检查是否已保存过本次记录",
+          general_chat: "快速响应（0-LLM 拦截）"
+        };
+        return m[payload.intent] || "分析完成";
+      }
+      if (ev === "rag") {
+        const titles = (payload.sources || []).map(s => "《" + (s.split("#")[1] || s) + "》");
+        return titles.length ? `参考指南：${titles.slice(0, 2).join("、")}` : "已查阅健身指南";
+      }
+      if (ev === "tool") {
+        const t = payload.tool;
+        if (t === "get_last_workout") return "已读取该动作最近一次训练记录";
+        if (t === "get_workout_progress") return "已汇总该动作历史 PR 与容量趋势";
+        if (t === "save_workout_log") return "已同步到你的训练日志";
+        if (t === "update_workout_log") return "已更新你的历史训练记录";
+        if (t === "soft_delete_workout_log") return "已将误记记录标记作废（软删除）";
+        if (t === "search_fitness_kb") return "已完成运动科学指南检索";
+        return payload.summary || "已完成数据查询";
+      }
+      return "";
+    }
+
+    function setStreamingUI(active) {
+      isStreaming = active;
+      sendIco.style.display = active ? "none" : "block";
+      stopIco.style.display = active ? "block" : "none";
+      sendOrStopBtn.classList.toggle("stop", active);
+      sendOrStopBtn.title = active ? "停止生成" : "发送";
+    }
+
+    async function sendMessage(text) {
+      if (isStreaming) return;
+      const content = (text ?? msgInput.value).trim();
+      if (!content) return;
+
+      switchView("chat");
+      const hero = document.getElementById("welcomeHero");
+      if (hero) hero.remove();
+      if (chatHeaderTitle.textContent === "AI 私教对话") {
+        chatHeaderTitle.textContent = content.slice(0, 18) + (content.length > 18 ? "..." : "");
+      }
+      msgInput.value = "";
+
+      const uRow = document.createElement("div");
+      uRow.className = "msg user";
+      uRow.innerHTML = `<div class="bubble-user">${escapeHtml(content)}</div>`;
+      chatBox.appendChild(uRow);
+
+      const aRow = document.createElement("div");
+      aRow.className = "msg ai";
+      aRow.innerHTML = `
+        <div class="coach-avatar">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6.5 6.5h11M6.5 17.5h11M6 8v8M18 8v8M9 12h6"/></svg>
+        </div>
+        <div class="bubble-ai">
+          <details class="think-box">
+            <summary><span class="spinner"></span> <span class="think-label">私教思考中...</span></summary>
+            <ul class="think-steps"></ul>
+          </details>
+          <div class="md"></div>
+        </div>
+      `;
+      chatBox.appendChild(aRow);
+      scrollBottom();
+
+      const thinkBox = aRow.querySelector(".think-box");
+      const thinkSummary = aRow.querySelector("summary");
+      const thinkSteps = aRow.querySelector(".think-steps");
+      const mdEl = aRow.querySelector(".md");
+      const bubbleAi = aRow.querySelector(".bubble-ai");
+
+      const addStep = (label) => {
+        if (!label) return;
+        const li = document.createElement("li");
+        li.textContent = label;
+        thinkSteps.appendChild(li);
+      };
+
+      abortCtrl = new AbortController();
+      setStreamingUI(true);
+
+      let rawText = "";
+      let usedHistoryOrKb = false;
+
+      try {
+        const resp = await fetch("/api/chat/stream", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: content, thread_id: threadId, user_id: userId }),
+          signal: abortCtrl.signal
+        });
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buffer = "";
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const frames = buffer.split("\n\n");
+          buffer = frames.pop() || "";
+
+          for (const frame of frames) {
+            let ev = "message", dataStr = "";
+            for (const line of frame.split("\n")) {
+              if (line.startsWith("event:")) ev = line.slice(6).trim();
+              if (line.startsWith("data:")) dataStr += line.slice(5).trim();
+            }
+            if (!dataStr) continue;
+            const payload = JSON.parse(dataStr);
+
+            if (ev === "notice" && payload.message) {
+              showExpiredNotice(payload.message, bubbleAi, true);
+            } else if (ev === "ui_form" && payload.form) {
+              renderWorkoutFormCard(payload.form, bubbleAi);
+            } else if (ev === "stage" || ev === "rag" || ev === "tool") {
+              if (ev === "rag" || ev === "tool") usedHistoryOrKb = true;
+              const txt = friendlyStepText(ev, payload);
+              addStep(txt);
+              if (txt) {
+                const lbl = thinkSummary.querySelector(".think-label");
+                if (lbl) lbl.textContent = txt + "...";
+              }
+            } else if (ev === "token") {
+              rawText += payload.delta;
+              mdEl.innerHTML = renderMarkdown(rawText);
+            } else if (ev === "interrupt") {
+              addStep("已生成训练卡片，等待你的确认");
+              renderConfirmCard(payload.payload || payload, mdEl);
+            } else if (ev === "trace") {
+              if (usedHistoryOrKb || payload.interrupted) {
+                const summaryText = payload.interrupted
+                  ? "已为你整理好本次训练记录 ›"
+                  : "已参考你的训练数据与运动指南 ›";
+                thinkSummary.innerHTML = `<span>✦ ${summaryText}</span>`;
+              } else {
+                thinkBox.style.display = "none";
+              }
+              const traceEl = document.createElement("details");
+              traceEl.className = "trace-box dev-only";
+              const ttftDisp = payload.ttft_ms != null ? `${payload.ttft_ms}ms` : "N/A";
+              const tokDisp = payload.token_usage?.total_tokens ? ` ｜ Tokens ${payload.token_usage.total_tokens}` : "";
+              traceEl.innerHTML = `
+                <summary>工程 Trace（${escapeHtml(payload.model)} ｜ ${escapeHtml(payload.decision_mode || "")} ｜ LLM×${payload.llm_calls ?? 0} ｜ TTFT ${ttftDisp} / 总 ${payload.latency_ms}ms${tokDisp}）</summary>
+                <pre>${escapeHtml(JSON.stringify(payload, null, 2))}</pre>
+              `;
+              bubbleAi.appendChild(traceEl);
+            } else if (ev === "error") {
+              thinkBox.style.display = "none";
+              mdEl.innerHTML = renderMarkdown("抱歉，刚刚遇到一点小状况，请稍后再试一次。");
+            }
+            scrollBottom();
+          }
+        }
+      } catch (err) {
+        if (err.name === "AbortError") {
+          thinkBox.style.display = "none";
+          mdEl.innerHTML = renderMarkdown(rawText + (rawText ? "\n\n（已停止回复）" : "已停止回复"));
+        } else {
+          thinkBox.style.display = "none";
+          mdEl.innerHTML = renderMarkdown("网络连接似乎断开了，请检查服务是否正常运行。");
+        }
+      } finally {
+        setStreamingUI(false);
+        abortCtrl = null;
+        refreshSidebarData();
+      }
+    }
+
+    sendOrStopBtn.onclick = () => {
+      if (isStreaming && abortCtrl) {
+        abortCtrl.abort();
+      } else {
+        sendMessage();
+      }
+    };
+    msgInput.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+    document.querySelectorAll(".q-chip").forEach(chip => {
+      chip.onclick = () => {
+        msgInput.value = chip.dataset.fill;
+        msgInput.focus();
+      };
+    });
+
+    document.getElementById("newChatBtn").onclick = () => {
+      setThread(newThreadId());
+      switchView("chat");
+      renderWelcome();
+      refreshThreads();
+    };
+
+    // Load thread history (F5 restore & switch)
+    async function loadThreadHistory(targetId, title) {
+      setThread(targetId, title || "AI 私教对话");
+      switchView("chat");
+      try {
+        const res = await fetch(`/api/threads/${encodeURIComponent(targetId)}/history?user_id=${encodeURIComponent(userId)}`);
+        if (res.status === 403) {
+          // 访客切换/清理 Cookie 后旧 localStorage thread_id 归属不匹配，自动签发新会话自愈
+          setThread(newThreadId());
+          renderWelcome();
+          refreshThreads();
+          return;
+        }
+        const data = await res.json();
+        const msgs = data.messages || [];
+        const pending = data.pending_interrupt;
+        const expiredNotice = data.expired_task_notice;
+        const clarificationForm = data.clarification_form;
+        if (msgs.length === 0 && !pending && !expiredNotice && !clarificationForm) {
+          renderWelcome();
+          refreshThreads();
+          return;
+        }
+        chatBox.innerHTML = "";
+        if (expiredNotice && !activeGlobalNoticeThreads.has(targetId)) {
+          showExpiredNotice(expiredNotice, chatBox, true);
+        }
+        for (const m of msgs) {
+          if (m.role === "user") {
+            const row = document.createElement("div");
+            row.className = "msg user";
+            row.innerHTML = `<div class="bubble-user">${escapeHtml(m.content)}</div>`;
+            chatBox.appendChild(row);
+          } else {
+            const row = document.createElement("div");
+            row.className = "msg ai";
+            row.innerHTML = `
+              <div class="coach-avatar">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6.5 6.5h11M6.5 17.5h11M6 8v8M18 8v8M9 12h6"/></svg>
+              </div>
+              <div class="bubble-ai"><div class="md">${renderMarkdown(m.content)}</div></div>
+            `;
+            chatBox.appendChild(row);
+          }
+        }
+        if (pending) {
+          const row = document.createElement("div");
+          row.className = "msg ai";
+          row.innerHTML = `
+            <div class="coach-avatar">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6.5 6.5h11M6.5 17.5h11M6 8v8M18 8v8M9 12h6"/></svg>
+            </div>
+            <div class="bubble-ai"><div class="md"></div></div>
+          `;
+          chatBox.appendChild(row);
+          renderConfirmCard(pending, row.querySelector(".md"));
+        } else if (clarificationForm) {
+          const lastBubble = chatBox.querySelector(".msg.ai:last-child .bubble-ai");
+          if (lastBubble) {
+            renderWorkoutFormCard(clarificationForm, lastBubble);
+          }
+        }
+        scrollBottom();
+        refreshThreads();
+      } catch {
+        renderWelcome();
+      }
+    }
+
+    async function refreshThreads() {
+      try {
+        const res = await fetch(`/api/threads?user_id=${encodeURIComponent(userId)}&limit=18`);
+        const data = await res.json();
+        const items = data.items || [];
+        if (items.length === 0) {
+          threadListEl.innerHTML = `<div style="font-size:12px; color:var(--muted); padding:6px;">还没有历史对话</div>`;
+          return;
+        }
+        threadListEl.innerHTML = items.map(it => {
+          const act = it.thread_id === threadId ? "active" : "";
+          const dt = it.updated_at ? it.updated_at.slice(5, 10) : "";
+          return `
+            <button class="thread-row ${act}" data-tid="${escapeHtml(it.thread_id)}" data-title="${escapeHtml(it.title)}">
+              <div class="tr-title">${escapeHtml(it.title)}</div>
+              <div class="tr-sub">
+                <span>${dt}</span>
+                <span>${it.turns} 条互动</span>
+              </div>
+            </button>
+          `;
+        }).join("");
+        threadListEl.querySelectorAll(".thread-row").forEach(btn => {
+          btn.onclick = () => loadThreadHistory(btn.dataset.tid, btn.dataset.title);
+        });
+      } catch {}
+    }
+
+    // ========= DASHBOARD & SVG CHART =========
+    async function loadDashboard() {
+      try {
+        const [dRes, wRes] = await Promise.all([
+          fetch(`/api/dashboard?user_id=${encodeURIComponent(userId)}`),
+          fetch(`/api/workouts?user_id=${encodeURIComponent(userId)}&limit=40`)
+        ]);
+        dashboardData = await dRes.json();
+        const workouts = (await wRes.json()).items || [];
+
+        document.getElementById("kpiSessions").textContent = dashboardData.total_sessions;
+        document.getElementById("kpiVolume").textContent = `${Number(dashboardData.total_volume_kg).toLocaleString()} kg`;
+        document.getElementById("kpiSets").textContent = `${dashboardData.total_sets} 组`;
+        document.getElementById("kpiDays").textContent = `${dashboardData.active_days} 天`;
+        document.getElementById("navWorkoutCount").textContent = dashboardData.total_sessions;
+        document.getElementById("topStatText").textContent = dashboardData.total_sessions > 0
+          ? `已练 ${dashboardData.total_sessions} 次 · ${Number(dashboardData.total_volume_kg).toLocaleString()} kg`
+          : "查看我的训练数据";
+
+        // PR list & Chart select
+        const prs = dashboardData.exercise_prs || [];
+        const sel = document.getElementById("chartExSelect");
+        const prListEl = document.getElementById("prList");
+        if (prs.length === 0) {
+          sel.innerHTML = `<option value="">暂无动作</option>`;
+          prListEl.innerHTML = `<div style="color:var(--muted); font-size:13px;">记录第一次训练后，这里会自动展示各动作 PR 榜单。</div>`;
+          renderTrendChart(null);
+        } else {
+          const prevVal = sel.value;
+          sel.innerHTML = prs.map(p => `<option value="${escapeHtml(p.exercise)}">${escapeHtml(p.exercise)}（${p.sessions}次）</option>`).join("");
+          if (prs.some(p => p.exercise === prevVal)) sel.value = prevVal;
+          prListEl.innerHTML = prs.map(p => `
+            <div class="pr-item" data-ex="${escapeHtml(p.exercise)}">
+              <div>
+                <div class="pr-name">${escapeHtml(p.exercise)}</div>
+                <div class="pr-meta">共 ${p.sessions} 次 · 最高容量 ${p.pr_volume_kg} kg · 最近 ${p.last_date}</div>
+              </div>
+              <div class="pr-weight">🏆 ${p.pr_weight_kg} kg</div>
+            </div>
+          `).join("");
+          prListEl.querySelectorAll(".pr-item").forEach(el => {
+            el.onclick = () => {
+              sel.value = el.dataset.ex;
+              renderTrendChart(prs.find(x => x.exercise === el.dataset.ex));
+            };
+          });
+          renderTrendChart(prs.find(x => x.exercise === sel.value) || prs[0]);
+          sel.onchange = () => renderTrendChart(prs.find(x => x.exercise === sel.value));
+        }
+
+        // Full workout log
+        const logEl = document.getElementById("fullLogList");
+        if (workouts.length === 0) {
+          logEl.innerHTML = `<div style="color:var(--muted); font-size:13px;">暂无训练记录，可以在对话里告诉私教，或点击右上角手动记录。</div>`;
+        } else {
+          logEl.innerHTML = workouts.map(item => {
+            const reps = item.sets.map(s => s.reps).join(" / ");
+            return `
+              <div class="log-row">
+                <div class="lr-left">
+                  <div class="lr-badge">${escapeHtml(item.exercise_canonical.slice(0, 2))}</div>
+                  <div>
+                    <div class="lr-title">${escapeHtml(item.exercise_canonical)}</div>
+                    <div class="lr-sub">${escapeHtml(item.workout_date)}${item.notes ? " · " + escapeHtml(item.notes) : ""}</div>
+                  </div>
+                </div>
+                <div class="lr-chips">
+                  <span class="chip-data">${item.top_weight_kg} kg</span>
+                  <span class="chip-data">${item.total_sets} 组 [${reps}]</span>
+                  <span class="chip-data">容量 ${item.total_volume_kg} kg</span>
+                  <button class="icon-del" title="删除这条记录" onclick="deleteWorkoutRecord(${item.id})">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      } catch {}
+    }
+
+    function renderTrendChart(prObj) {
+      const box = document.getElementById("trendChartBox");
+      if (!prObj || !prObj.trend || prObj.trend.length === 0) {
+        box.innerHTML = `<span style="color:var(--muted); font-size:13px;">记录训练后这里会自动展示容量进步曲线</span>`;
+        return;
+      }
+      const pts = prObj.trend.slice(-8);
+      const W = 520, H = 200, padL = 48, padR = 24, padT = 24, padB = 34;
+      const vols = pts.map(p => p.volume_kg);
+      const minV = Math.min(...vols) * 0.85;
+      const maxV = Math.max(...vols) * 1.12 || 100;
+      const span = Math.max(maxV - minV, 10);
+
+      const coords = pts.map((p, i) => {
+        const x = pts.length === 1 ? W / 2 : padL + (i / (pts.length - 1)) * (W - padL - padR);
+        const y = padT + (1 - (p.volume_kg - minV) / span) * (H - padT - padB);
+        return { x, y, ...p };
+      });
+      const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+      const area = `${coords[0].x.toFixed(1)},${H - padB} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${H - padB}`;
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="100%" height="100%">
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0d9488" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#0d9488" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4 4"/>
+          ${coords.length > 1 ? `<polygon points="${area}" fill="url(#areaGrad)"/>` : ""}
+          ${coords.length > 1 ? `<polyline points="${poly}" fill="none" stroke="#0d9488" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
+          ${coords.map(c => `
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5" fill="#fff" stroke="#0d9488" stroke-width="2.8"/>
+            <text x="${c.x.toFixed(1)}" y="${(c.y - 10).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${c.volume_kg}kg</text>
+            <text x="${c.x.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10.5" fill="#64748b">${c.date.slice(5)} (${c.weight_kg}kg)</text>
+          `).join("")}
+        </svg>
+      `;
+    }
+
+    async function deleteWorkoutRecord(id) {
+      if (!confirm("确定要删除这条训练记录吗？")) return;
+      const r = await fetch(`/api/workouts/${id}?user_id=${encodeURIComponent(userId)}`, { method: "DELETE" });
+      if (r.ok) {
+        showToast("已删除训练记录");
+        loadDashboard();
+      }
+    }
+
+    // Manual Workout Modal
+    const manualModal = document.getElementById("manualModal");
+    document.getElementById("openManualBtn").onclick = () => {
+      document.getElementById("mDate").value = new Date().toISOString().slice(0, 10);
+      manualModal.classList.add("open");
+    };
+    document.getElementById("closeManualBtn").onclick = () => manualModal.classList.remove("open");
+    manualModal.onclick = e => { if (e.target === manualModal) manualModal.classList.remove("open"); };
+    document.getElementById("submitManualBtn").onclick = async () => {
+      const exercise = document.getElementById("mExercise").value.trim();
+      const workout_date = document.getElementById("mDate").value;
+      const weight = parseFloat(document.getElementById("mWeight").value);
+      const unit = document.getElementById("mUnit").value;
+      const reps = document.getElementById("mReps").value
+        .split(/[\s,，/、]+/)
+        .map(x => parseInt(x, 10))
+        .filter(n => !isNaN(n) && n > 0);
+      const notes = document.getElementById("mNotes").value.trim();
+
+      if (!exercise || isNaN(weight) || weight <= 0 || reps.length === 0) {
+        showToast("请完整填写动作、重量和每组次数");
+        return;
+      }
+      const r = await fetch("/api/workouts/manual", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: userId, exercise, workout_date, weight, unit, reps_per_set: reps, notes })
+      });
+      if (r.ok) {
+        manualModal.classList.remove("open");
+        document.getElementById("mExercise").value = "";
+        document.getElementById("mWeight").value = "";
+        document.getElementById("mReps").value = "";
+        document.getElementById("mNotes").value = "";
+        showToast("训练记录已保存，AI 私教已同步最新数据");
+        loadDashboard();
+      } else {
+        showToast("保存失败，请检查输入参数");
+      }
+    };
+
+    // ========= PROFILE =========
+    function bindPresetGroup(containerId, inputId) {
+      const input = document.getElementById(inputId);
+      document.querySelectorAll(`#${containerId} .preset-chip`).forEach(btn => {
+        btn.onclick = () => {
+          input.value = btn.dataset.val;
+          document.querySelectorAll(`#${containerId} .preset-chip`).forEach(x => x.classList.toggle("selected", x === btn));
+        };
+      });
+    }
+    bindPresetGroup("goalPresets", "pfGoal");
+    bindPresetGroup("splitPresets", "pfSplit");
+
+    async function loadProfile() {
+      try {
+        const r = await fetch(`/api/profile?user_id=${encodeURIComponent(userId)}`);
+        const p = await r.json();
+        document.getElementById("pfGoal").value = p.goal || "";
+        document.getElementById("pfSplit").value = p.split_plan || "";
+        document.getElementById("pfWeight").value = p.body_weight_kg ?? "";
+        document.getElementById("pfInjury").value = p.injury_notes || "";
+        document.getElementById("sideGoalText").textContent = p.goal || "点击设置目标";
+        document.querySelectorAll("#goalPresets .preset-chip").forEach(x => x.classList.toggle("selected", x.dataset.val === p.goal));
+        document.querySelectorAll("#splitPresets .preset-chip").forEach(x => x.classList.toggle("selected", x.dataset.val === p.split_plan));
+      } catch {}
+    }
+
+    document.getElementById("saveProfileBtn").onclick = async () => {
+      const bwRaw = document.getElementById("pfWeight").value.trim();
+      const body = {
+        user_id: userId,
+        goal: document.getElementById("pfGoal").value.trim() || "力量与增肌结合",
+        split_plan: document.getElementById("pfSplit").value.trim() || "胸背肩腿四分化 + 有氧",
+        body_weight_kg: bwRaw ? parseFloat(bwRaw) : null,
+        injury_notes: document.getElementById("pfInjury").value.trim() || "无特殊伤病"
+      };
+      const r = await fetch("/api/profile", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      if (r.ok) {
+        document.getElementById("sideGoalText").textContent = body.goal;
+        showToast("个人档案已保存，私教将按新档案为你定制建议");
+      }
+    };
+
+    async function fetchHealthForDev() {
+      try {
+        const r = await fetch("/health");
+        const d = await r.json();
+        document.getElementById("devModelBadge").textContent = `${d.model} · ${d.embedding_dim}d`;
+      } catch {}
+    }
+
+    function refreshSidebarData() {
+      refreshThreads();
+      loadDashboard();
+    }
+
+    // Boot:先通过签名 Cookie 确立独立访客身份，加载用户级跨会话未完成任务提醒，再加载档案、看板与会话历史
+    async function boot() {
+      try {
+        const sr = await fetch("/api/session");
+        const sd = await sr.json();
+        userId = sd.user_id || "guest";
+        document.getElementById("userDisplayName").textContent = "我的训练空间";
+        document.getElementById("userAvatar").textContent = "FP";
+        if (Array.isArray(sd.expired_pending_tasks) && sd.expired_pending_tasks.length) {
+          renderGlobalExpiredTasks(sd.expired_pending_tasks);
+        }
+      } catch {}
+      fetchHealthForDev();
+      loadProfile();
+      loadDashboard();
+      loadThreadHistory(threadId);
+    }
+    boot();
+  </script>
+</body>
+</html>

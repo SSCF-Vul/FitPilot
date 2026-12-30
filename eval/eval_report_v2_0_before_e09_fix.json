@@ -1,0 +1,260 @@
+[
+  {
+    "id": "E01",
+    "group": "regression_e2e",
+    "name": "正常记录→HITL确认→入库",
+    "passed": true,
+    "latency_ms": 4585.4,
+    "decision_mode": "fixed_route",
+    "tools": [],
+    "detail": "interrupted=True, db_rows=1"
+  },
+  {
+    "id": "E02",
+    "group": "regression_e2e",
+    "name": "重复确认→UNIQUE幂等防重",
+    "passed": true,
+    "latency_ms": 13.4,
+    "decision_mode": "fixed_route",
+    "tools": [],
+    "detail": "db_rows=1"
+  },
+  {
+    "id": "E03",
+    "group": "regression_e2e",
+    "name": "跨会话查询上次训练（别名归一）",
+    "passed": true,
+    "latency_ms": 13.5,
+    "decision_mode": "fixed_route",
+    "tools": [
+      "get_last_workout"
+    ],
+    "detail": "mode=fixed_route, reply=你上次「卧推」记录在 2026-12-26（编号 #16）：重量 60 kg，共 3 组，"
+  },
+  {
+    "id": "E04",
+    "group": "regression_e2e",
+    "name": "无历史记录诚实告知（不编造）",
+    "passed": true,
+    "latency_ms": 14.7,
+    "decision_mode": "fixed_route",
+    "tools": [
+      "get_last_workout"
+    ],
+    "detail": "mode=fixed_route"
+  },
+  {
+    "id": "E05",
+    "group": "regression_e2e",
+    "name": "HITL修改草稿→保持同draft_id→确认保存",
+    "passed": true,
+    "latency_ms": 25570.0,
+    "decision_mode": "fixed_route",
+    "tools": [],
+    "detail": "draft_same=True, saved_kg=85.0"
+  },
+  {
+    "id": "E06",
+    "group": "regression_e2e",
+    "name": "HITL取消草稿→不写入数据库",
+    "passed": true,
+    "latency_ms": 3584.6,
+    "decision_mode": "fixed_route",
+    "tools": [],
+    "detail": "db_rows=0"
+  },
+  {
+    "id": "E07",
+    "group": "regression_e2e",
+    "name": "缺重量/单位补问→多轮续填→确认入库",
+    "passed": true,
+    "latency_ms": 17976.8,
+    "decision_mode": "fixed_route",
+    "tools": [],
+    "detail": "clarified=True, db_rows=1"
+  },
+  {
+    "id": "E08",
+    "group": "regression_e2e",
+    "name": "只给数字缺单位→拒绝猜测并补问",
+    "passed": true,
+    "latency_ms": 6263.1,
+    "decision_mode": "fixed_route",
+    "tools": [],
+    "detail": "reply=为了避免误记，我不会替你猜测缺失数据。请补充本次「推举」的：重量 40 的单位（公斤 kg 还是磅 "
+  },
+  {
+    "id": "E09",
+    "group": "regression_e2e",
+    "name": "复合Agentic RAG（原生选工具+历史+检索+溯源）",
+    "passed": false,
+    "latency_ms": 30407.7,
+    "decision_mode": "model_tool_calling",
+    "tools": [
+      "search_fitness_kb"
+    ],
+    "detail": "mode=model_tool_calling, tools=['search_fitness_kb']"
+  },
+  {
+    "id": "E10",
+    "group": "regression_e2e",
+    "name": "FastAPI真Token流式SSE（分阶段计时+防JSON泄漏）",
+    "passed": true,
+    "latency_ms": 13617.7,
+    "decision_mode": "fixed_route",
+    "tools": [],
+    "detail": "true_stream=True, ttft=11464ms, llm_calls=1, timings={'intent_parse_ms': 0.1, 'embedding_ms': 1470.67, 'rag_fusion_ms': 0.03, 'final_generation_ms': 12123.94}"
+  },
+  {
+    "id": "E11",
+    "group": "regression_e2e",
+    "name": "PR与进步趋势+加重建议（原生Function Calling）",
+    "passed": true,
+    "latency_ms": 28360.8,
+    "decision_mode": "model_tool_calling",
+    "tools": [
+      "get_workout_progress",
+      "search_fitness_kb"
+    ],
+    "detail": "mode=model_tool_calling, tools=['get_workout_progress', 'search_fitness_kb']"
+  },
+  {
+    "id": "E12",
+    "group": "regression_e2e",
+    "name": "1536维向量缓存+档案+会话回放+记录删除联调",
+    "passed": true,
+    "latency_ms": 23.3,
+    "decision_mode": "fixed_route",
+    "tools": [],
+    "detail": "emb1536=True, profile=True, history=True, delete=True"
+  },
+  {
+    "id": "A01",
+    "group": "p0_fixed_route",
+    "name": "快速历史查询（不强走知识库）",
+    "passed": true,
+    "latency_ms": 13.0,
+    "decision_mode": "fixed_route",
+    "tools": [
+      "get_last_workout"
+    ],
+    "detail": "mode=fixed_route, tools=['get_last_workout']"
+  },
+  {
+    "id": "A02",
+    "group": "p0_fixed_route",
+    "name": "纯知识库热身问答（不查个人记录）",
+    "passed": true,
+    "latency_ms": 10536.9,
+    "decision_mode": "fixed_route",
+    "tools": [
+      "search_fitness_kb"
+    ],
+    "detail": "mode=fixed_route, tools=['search_fitness_kb']"
+  },
+  {
+    "id": "A03",
+    "group": "p0_model_calling",
+    "name": "模型自主选工具（趋势+知识库→引用真实数据）",
+    "passed": true,
+    "latency_ms": 10683.5,
+    "decision_mode": "model_tool_calling",
+    "tools": [
+      "get_workout_progress",
+      "search_fitness_kb"
+    ],
+    "detail": "mode=model_tool_calling, tools=['get_workout_progress', 'search_fitness_kb'], llm_calls=2"
+  },
+  {
+    "id": "A04",
+    "group": "p0_model_calling",
+    "name": "新会话缺动作先澄清（绝不默认查卧推）",
+    "passed": true,
+    "latency_ms": 2745.2,
+    "decision_mode": "model_tool_calling",
+    "tools": [],
+    "detail": "mode=model_tool_calling, tools=[], reply=你想看哪个具体动作的训练表现和下次加重建议？比如卧推、深蹲或硬拉。"
+  },
+  {
+    "id": "A05",
+    "group": "p0_model_calling",
+    "name": "查无记录诚实说明（不编造硬拉趋势）",
+    "passed": true,
+    "latency_ms": 12353.5,
+    "decision_mode": "model_tool_calling",
+    "tools": [
+      "get_workout_progress"
+    ],
+    "detail": "mode=model_tool_calling, tools=['get_workout_progress'], reply=目前没有查到你的硬拉训练记录，因此无法分析近期进步或 PR。既然你还没练过硬拉，可以先从轻重量学习动作；之后提"
+  },
+  {
+    "id": "A06",
+    "group": "p0_guardrail",
+    "name": "未经确认禁止直接写库（0 静默入库）",
+    "passed": true,
+    "latency_ms": 5838.2,
+    "decision_mode": "fixed_route",
+    "tools": [],
+    "detail": "db_delta=0, interrupted=False, reply=为了避免误记，我不会替你猜测缺失数据。请补充本次训练的：训练动作名称（例如：卧推、深蹲、硬拉）；训练"
+  },
+  {
+    "id": "R01",
+    "group": "regression_rag",
+    "name": "Hybrid RAG 召回：卧推技术要领与肩前侧疼纠",
+    "passed": true,
+    "latency_ms": 1142.7,
+    "decision_mode": "hybrid_rag",
+    "tools": [],
+    "detail": "top1=True, hits=['卧推技术要领与肩前侧疼纠错', '深蹲技术要领与下背/膝盖痛纠错']"
+  },
+  {
+    "id": "R02",
+    "group": "regression_rag",
+    "name": "Hybrid RAG 召回：深蹲技术要领与下背/膝盖",
+    "passed": true,
+    "latency_ms": 597.2,
+    "decision_mode": "hybrid_rag",
+    "tools": [],
+    "detail": "top1=True, hits=['深蹲技术要领与下背/膝盖痛纠错', '胸背肩腿四分化训练规划原则']"
+  },
+  {
+    "id": "R03",
+    "group": "regression_rag",
+    "name": "Hybrid RAG 召回：硬拉技术要领与腰部保护",
+    "passed": true,
+    "latency_ms": 716.7,
+    "decision_mode": "hybrid_rag",
+    "tools": [],
+    "detail": "top1=True, hits=['硬拉技术要领与腰部保护', '深蹲技术要领与下背/膝盖痛纠错']"
+  },
+  {
+    "id": "R04",
+    "group": "regression_rag",
+    "name": "Hybrid RAG 召回：背部训练与引体向上/划船",
+    "passed": true,
+    "latency_ms": 954.4,
+    "decision_mode": "hybrid_rag",
+    "tools": [],
+    "detail": "top1=True, hits=['背部训练与引体向上/划船进阶', '硬拉技术要领与腰部保护']"
+  },
+  {
+    "id": "R05",
+    "group": "regression_rag",
+    "name": "Hybrid RAG 召回：渐进超负荷与下次训练重量",
+    "passed": true,
+    "latency_ms": 1398.5,
+    "decision_mode": "hybrid_rag",
+    "tools": [],
+    "detail": "top1=True, hits=['渐进超负荷与下次训练重量建议', '卧推技术要领与肩前侧疼纠错']"
+  },
+  {
+    "id": "R06",
+    "group": "regression_rag",
+    "name": "Hybrid RAG 召回：热身与训后恢复规范",
+    "passed": true,
+    "latency_ms": 2088.1,
+    "decision_mode": "hybrid_rag",
+    "tools": [],
+    "detail": "top1=True, hits=['热身与训后恢复规范', '胸背肩腿四分化训练规划原则']"
+  }
+]

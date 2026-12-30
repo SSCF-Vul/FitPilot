@@ -1,0 +1,33 @@
+# Environment & Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+data/.session_secret
+
+# Local Databases & Embedding Caches
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/kb_embeddings.json
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
